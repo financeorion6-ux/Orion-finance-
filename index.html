@@ -74,16 +74,13 @@
 
     .page.page-invest-bg {
       min-height: calc(100vh - 78px);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(254, 249, 195, 0.84) 48%, rgba(220, 252, 231, 0.93) 100%),
-        url("./1001179005.jpg") center / cover no-repeat;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 45%, #dcfce7 100%);
     }
-    .page.page-invest-bg > * { position: relative; z-index: 1; }
 
     @keyframes pageSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       border: 1.5px solid #bef264;
       border-radius: var(--radius);
       padding: 18px;
@@ -93,7 +90,7 @@
     }
 
     .fleet-banner {
-      background: linear-gradient(135deg, rgba(254, 240, 138, 0.96) 0%, rgba(220, 252, 231, 0.96) 100%);
+      background: linear-gradient(135deg, #fef08a 0%, #dcfce7 100%);
       border: 2px solid #22c55e;
       border-radius: 20px;
       padding: 16px;
@@ -174,64 +171,36 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .vip-card {
-      position: relative;
-      background-color: #ffffff;
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
       border: 2px solid #86efac;
-      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 60%, #f0fdf4 100%);
     }
-    .vip-card.vip-bg-1 {
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(254, 249, 195, 0.88) 55%, rgba(240, 253, 244, 0.95) 100%), url("./1001179002_2.jpg");
-    }
-    .vip-card.vip-bg-2 {
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(254, 249, 195, 0.88) 55%, rgba(240, 253, 244, 0.95) 100%), url("./1001179005.jpg");
-    }
-    .vip-card.vip-bg-3 {
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(254, 249, 195, 0.88) 55%, rgba(240, 253, 244, 0.95) 100%), url("./1001179003_2.jpg");
-    }
-    .vip-card > * { position: relative; z-index: 1; }
 
-    .vip-car-frame {
-      position: relative;
+    .vip-car-icon-box {
       width: 100%;
-      height: 215px;
+      height: 118px;
       border-radius: 16px;
-      overflow: hidden;
       margin: 8px 0 12px;
       border: 2px solid #facc15;
       background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      color: #14532d;
+      font-weight: 800;
+      font-size: 12px;
     }
-    .vip-car-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .vip-car-icon-box svg {
+      width: 78px;
+      height: 46px;
+      stroke: #14532d;
+      fill: #facc15;
+      stroke-width: 2;
     }
-    .vip-car-img.contain-car {
-      object-fit: contain;
-      background: #ffffff;
-      padding: 8px;
-    }
-    .vip-caption-bar {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      padding: 7px 11px;
-      border-radius: 12px;
-      background: rgba(20, 83, 45, 0.88);
-      color: #fef08a;
-      font-size: 11.5px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .vip-car-icon-box.vip2 svg { fill: #22c55e; }
+    .vip-car-icon-box.vip3 svg { fill: #eab308; stroke: #052e16; }
+
     .vip-desc {
       font-size: 13px;
       line-height: 1.5;
@@ -240,7 +209,7 @@
     }
     .vip-tag { display: inline-block; font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 99px; background: #fef08a; color: #14532d; border: 1px solid #eab308; margin-bottom: 8px; }
     .vip-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .vip-box { background: rgba(247, 254, 231, 0.95); border: 1px solid #bef264; border-radius: 12px; padding: 9px 4px; text-align: center; }
+    .vip-box { background: #f7fee7; border: 1px solid #bef264; border-radius: 12px; padding: 9px 4px; text-align: center; }
     .vip-box small { display: block; font-size: 10px; color: #4d7c0f; font-weight: 700; }
     .vip-box strong { font-size: 13px; color: #14532d; }
 
@@ -503,17 +472,18 @@
         <p>Choisissez un véhicule ci-dessous : votre investissement finance sa location et le montant est <strong>crédité automatiquement sur votre compte chaque 24 heures</strong>.</p>
       </div>
 
-      <div id="vip-card-1" class="card vip-card vip-bg-1">
-        <span class="vip-tag">VIP 1 • SUV Urbain</span>
-        <div class="vip-car-frame">
-          <img class="vip-car-img contain-car" src="./1001179002_2.jpg" alt="Voiture VIP 1 SUV gris" />
-          <div class="vip-caption-bar">
-            <span>SUV Gris VTC</span>
-            <span>+24h Auto</span>
-          </div>
+      <div id="vip-card-1" class="card vip-card">
+        <span class="vip-tag">VIP 1 • Véhicule Urbain</span>
+        <div class="vip-car-icon-box">
+          <svg viewBox="0 0 64 36" aria-hidden="true">
+            <path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/>
+            <circle cx="19" cy="25" r="4.5" fill="#14532d"/>
+            <circle cx="45" cy="25" r="4.5" fill="#14532d"/>
+          </svg>
+          <span>VIP 1 • Gains Auto / 24h</span>
         </div>
         <h3 style="color:#14532d;">Plan Starter VIP 1</h3>
-        <p class="vip-desc">Location SUV gris en service VTC/entreprise : revenus automatiques crédités toutes les 24h.</p>
+        <p class="vip-desc">Location véhicule VIP 1 : revenus automatiques crédités toutes les 24h.</p>
         <div class="vip-metrics">
           <div class="vip-box"><small>Mise</small><strong>50 000 F</strong></div>
           <div class="vip-box"><small>Durée</small><strong>3 jours</strong></div>
@@ -522,17 +492,18 @@
         <button class="btn btn-gold" onclick="buyVip('VIP 1', 50000, 3, 150000)">Louer & Investir 50 000 F</button>
       </div>
 
-      <div id="vip-card-2" class="card vip-card vip-bg-2">
-        <span class="vip-tag">VIP 2 • SUV Blanc</span>
-        <div class="vip-car-frame">
-          <img class="vip-car-img" src="./1001179005.jpg" alt="Voiture VIP 2 SUV blanc" />
-          <div class="vip-caption-bar">
-            <span>SUV Blanc Électrique</span>
-            <span>+24h Auto</span>
-          </div>
+      <div id="vip-card-2" class="card vip-card">
+        <span class="vip-tag">VIP 2 • Véhicule Confort</span>
+        <div class="vip-car-icon-box vip2">
+          <svg viewBox="0 0 64 36" aria-hidden="true">
+            <path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/>
+            <circle cx="19" cy="25" r="4.5" fill="#14532d"/>
+            <circle cx="45" cy="25" r="4.5" fill="#14532d"/>
+          </svg>
+          <span>VIP 2 • Gains Auto / 24h</span>
         </div>
         <h3 style="color:#14532d;">Plan Croissance VIP 2</h3>
-        <p class="vip-desc">Location SUV blanc haute demande : rentabilité accrue versée automatiquement chaque 24h.</p>
+        <p class="vip-desc">Location véhicule VIP 2 : rentabilité accrue versée automatiquement chaque 24h.</p>
         <div class="vip-metrics">
           <div class="vip-box"><small>Mise</small><strong>100 000 F</strong></div>
           <div class="vip-box"><small>Durée</small><strong>3 jours</strong></div>
@@ -541,17 +512,18 @@
         <button class="btn btn-gold" onclick="buyVip('VIP 2', 100000, 3, 300000)">Louer & Investir 100 000 F</button>
       </div>
 
-      <div id="vip-card-3" class="card vip-card vip-bg-3">
-        <span class="vip-tag">VIP 3 • Prestige Luxe</span>
-        <div class="vip-car-frame">
-          <img class="vip-car-img" src="./1001179003_2.jpg" alt="Voiture VIP 3 luxe olive" />
-          <div class="vip-caption-bar">
-            <span>Prestige Olive VIP</span>
-            <span>+24h Auto</span>
-          </div>
+      <div id="vip-card-3" class="card vip-card">
+        <span class="vip-tag">VIP 3 • Véhicule Prestige</span>
+        <div class="vip-car-icon-box vip3">
+          <svg viewBox="0 0 64 36" aria-hidden="true">
+            <path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/>
+            <circle cx="19" cy="25" r="4.5" fill="#14532d"/>
+            <circle cx="45" cy="25" r="4.5" fill="#14532d"/>
+          </svg>
+          <span>VIP 3 • Gains Auto / 24h</span>
         </div>
         <h3 style="color:#14532d;">Plan Prestige VIP 3</h3>
-        <p class="vip-desc">Location véhicule prestige VIP : rendement maximal crédité automatiquement toutes les 24h.</p>
+        <p class="vip-desc">Location véhicule VIP 3 : rendement maximal crédité automatiquement toutes les 24h.</p>
         <div class="vip-metrics">
           <div class="vip-box"><small>Mise</small><strong>200 000 F</strong></div>
           <div class="vip-box"><small>Durée</small><strong>3 jours</strong></div>
@@ -721,7 +693,6 @@
     let rechargesList = [], withdrawsList = [], purchasesList = [], teamList = [];
     let isCrediting24h = false;
 
-    // Pré-remplit le code parrain depuis l'URL (?ref=...)
     const urlRefCode = new URLSearchParams(window.location.search).get('ref');
     if (urlRefCode) {
       const regRefInput = document.getElementById('reg-ref');
