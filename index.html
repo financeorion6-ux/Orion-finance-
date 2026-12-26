@@ -265,7 +265,8 @@
       font-weight: 900;
     }
 
-    .ref-link-box { background: #fefce8; border: 1.5px dashed #16a34a; border-radius: 13px; padding: 12px; font-size: 12px; color: #14532d; word-break: break-all; margin: 10px 0 12px; font-weight: 600; }
+    .ref-link-box { background: #fefce8; border: 1.5px dashed #16a34a; border-radius: 13px; padding: 12px; font-size: 12px; color: #14532d; word-break: break-all; margin: 10px 0 12px; font-weight: 700; }
+    .team-member-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
     .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 15px; margin-bottom: 9px; cursor: pointer; font-weight: 700; font-size: 14px; color: #14532d; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.06); }
 
     .method-card.disabled { opacity: 0.6; cursor: not-allowed; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px; text-align: center; font-weight: 800; font-size: 13px; background: #f1f5f9; color: #64748b; }
@@ -562,22 +563,26 @@
 
     <!-- MON ÉQUIPE -->
     <section id="page-team" class="page">
-      <div class="page-head"><button class="back-btn" onclick="showPage('page-home')">←</button><h2 style="color:#14532d;">Mon Équipe</h2></div>
+      <div class="page-head"><button class="back-btn" onclick="showPage('page-home')">←</button><h2 style="color:#14532d;">Équipe</h2></div>
       <div class="wallet-hero">
         <div class="wallet-label">Total Bonus de Parrainage (5%)</div>
         <div class="wallet-value" id="team-total-bonus">0 F</div>
         <div class="wallet-subgrid" style="margin-bottom:0;">
           <div class="wallet-subbox"><small>Membres invités</small><strong id="team-count">0</strong></div>
-          <div class="wallet-subbox"><small>Votre statut</small><strong id="team-eligibility">Actif</strong></div>
+          <div class="wallet-subbox"><small>Code parrain</small><strong id="team-my-code">—</strong></div>
         </div>
       </div>
       <div class="card">
-        <h3 style="color:#14532d;">Votre lien d'invitation</h3>
-        <div class="ref-link-box" id="ref-link-text"></div>
-        <button class="btn btn-gold" onclick="copyReferralLink()">Copier mon lien de partage</button>
+        <h3 style="color:#14532d;">Lien d'invitation à copier et partager</h3>
+        <p class="muted" style="margin-top:4px;">Quand un filleul investit, vous recevez <strong>5 % directement sur votre solde</strong>.</p>
+        <div class="ref-link-box" id="ref-link-text">https://financeorion6-ux.github.io/Orion-finance-/</div>
+        <div class="grid-2">
+          <button class="btn btn-gold" onclick="copyReferralLink()">📋 Copier le lien</button>
+          <button class="btn btn-whatsapp" onclick="shareReferralWhatsApp()">Partager WhatsApp</button>
+        </div>
       </div>
       <div class="card">
-        <h3 style="margin-bottom:10px; color:#14532d;">Membres de mon équipe</h3>
+        <h3 style="margin-bottom:10px; color:#14532d;">Membres de mon équipe & bonus 5%</h3>
         <div id="team-list"></div>
       </div>
     </section>
@@ -619,7 +624,7 @@
         </div>
       </div>
       <div class="menu-row" onclick="showPage('page-purchases')"><span>🚗 Mes Locations & Achats</span><span>›</span></div>
-      <div class="menu-row" onclick="showPage('page-team')"><span>👥 Mon Équipe (5%)</span><span>›</span></div>
+      <div class="menu-row" onclick="showPage('page-team')"><span>👥 Équipe (5%)</span><span>›</span></div>
       <div class="menu-row" onclick="showPage('page-support')"><span>💬 Service client WhatsApp</span><span>›</span></div>
       <div class="menu-row" onclick="showPage('page-link-account')"><span>🔗 Lier le compte</span><span>›</span></div>
       <div class="menu-row" onclick="showPage('page-view-linked')"><span>👁️ Voir mon compte lié & KYC</span><span>›</span></div>
@@ -683,7 +688,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getDatabase, ref, set, update, push, onValue, query, orderByChild, equalTo, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { getDatabase, ref, set, update, push, onValue, query, orderByChild, equalTo, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDcJkUzDFqe2h4b6ynZuJ8OBe_nVT0KR4k",
@@ -700,19 +705,28 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const SITE_BASE_URL = 'https://financeorion6-ux.github.io/Orion-finance-/';
     const WAVE_PAYMENT_URL = 'https://pay.wave.com/m/M_ci__Rgfsviuph6w/c/ci/';
     const SUPPORT_WHATSAPP_NUMBER = '2250700000000';
     const MS_24H = 24 * 60 * 60 * 1000;
     const WITHDRAW_FEE_RATE = 0.05;
+    const REF_BONUS_RATE = 0.05;
 
     let currentUid = null;
     let userProfile = null;
     let selectedLinkMethod = 'Wave';
     let cameraStream = null;
     let capturedKycDataUrl = null;
-    let unsubUser = null, unsubRecharges = null, unsubWithdraws = null, unsubPurchases = null;
-    let rechargesList = [], withdrawsList = [], purchasesList = [];
+    let unsubUser = null, unsubRecharges = null, unsubWithdraws = null, unsubPurchases = null, unsubTeam = null;
+    let rechargesList = [], withdrawsList = [], purchasesList = [], teamList = [];
     let isCrediting24h = false;
+
+    // Pré-remplit le code parrain depuis l'URL (?ref=...)
+    const urlRefCode = new URLSearchParams(window.location.search).get('ref');
+    if (urlRefCode) {
+      const regRefInput = document.getElementById('reg-ref');
+      if (regRefInput && !regRefInput.value) regRefInput.value = urlRefCode.trim().toUpperCase();
+    }
 
     function phoneToEmail(phone) {
       const clean = String(phone || '').replace(/[^0-9]/g, '');
@@ -759,6 +773,43 @@
       document.getElementById('withdraw-fee-preview').textContent = formatFCFA(fee);
       document.getElementById('withdraw-net-preview').textContent = formatFCFA(net);
     };
+
+    async function findSponsorUidByCode(refCode) {
+      if (!refCode) return null;
+      const cleanCode = String(refCode).trim().toUpperCase();
+      const q = query(ref(db, 'users'), orderByChild('refCode'), equalTo(cleanCode));
+      const snap = await get(q);
+      if (!snap.exists()) return null;
+      const entries = Object.entries(snap.val());
+      return entries.length ? entries[0][0] : null;
+    }
+
+    async function creditSponsor5Percent(price, planName) {
+      if (!userProfile || !currentUid) return;
+      const sponsorCode = (userProfile.referredByCode || '').trim().toUpperCase();
+      if (!sponsorCode) return;
+
+      const sponsorUid = userProfile.referredByUid || await findSponsorUidByCode(sponsorCode);
+      if (!sponsorUid || sponsorUid === currentUid) return;
+
+      const bonus = Math.round(Number(price || 0) * REF_BONUS_RATE);
+      if (bonus <= 0) return;
+
+      await runTransaction(ref(db, `users/${sponsorUid}/balance`), (bal) => Number(bal || 0) + bonus);
+      await runTransaction(ref(db, `users/${sponsorUid}/referralBonusTotal`), (tot) => Number(tot || 0) + bonus);
+
+      await push(ref(db, `referralCommissions/${sponsorUid}`), {
+        fromUid: currentUid,
+        fromName: userProfile.name || 'Membre',
+        fromPhone: userProfile.phone || '',
+        planName,
+        investedAmount: price,
+        ratePercent: 5,
+        bonus,
+        createdAt: Date.now(),
+        date: new Date().toLocaleString('fr-FR')
+      });
+    }
 
     async function processAuto24hEarnings() {
       if (!currentUid || !userProfile || isCrediting24h || !purchasesList.length) return;
@@ -834,8 +885,11 @@
         const cred = await createUserWithEmailAndPassword(auth, phoneToEmail(phone), pass);
         const uid = cred.user.uid;
         const myRefCode = 'OF' + phone.replace(/[^0-9]/g, '').slice(-4) + Math.floor(10 + Math.random() * 89);
+        const sponsorUid = refCode ? await findSponsorUidByCode(refCode) : null;
         const profile = {
-          uid, name, phone, refCode: myRefCode, referredByCode: refCode || null,
+          uid, name, phone, refCode: myRefCode,
+          referredByCode: refCode || null,
+          referredByUid: sponsorUid || null,
           kycVerified: false, balance: 0, referralBonusTotal: 0, linkedAccount: null, createdAt: Date.now()
         };
         await set(ref(db, `users/${uid}`), profile);
@@ -991,6 +1045,9 @@
         createdAt: now, lastCreditAt: now,
         date: new Date().toLocaleString('fr-FR')
       });
+
+      await creditSponsor5Percent(price, planName);
+
       showToast(`${planName} loué ! Gains crédités auto toutes les 24h.`);
       window.showPage('page-purchases');
     };
@@ -1022,12 +1079,20 @@
       showToast(msg);
     };
 
-    window.copyReferralLink = () => window.copyText('ref-link-text', 'Lien copié !');
+    window.copyReferralLink = () => window.copyText('ref-link-text', 'Lien de parrainage copié !');
+
+    window.shareReferralWhatsApp = () => {
+      const link = document.getElementById('ref-link-text').textContent.trim();
+      const text = encodeURIComponent(`Rejoins Orion Finance et loue ta voiture VIP : ${link}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+    };
 
     function renderAll() {
       if (!userProfile) return;
       const daily = purchasesList.filter(p => (p.daysCredited || 0) < (p.days || 3)).reduce((s, p) => s + (p.dailyGain || 0), 0);
       const refBonus = userProfile.referralBonusTotal || 0;
+      const refLink = `${SITE_BASE_URL}?ref=${encodeURIComponent(userProfile.refCode || '')}`;
+
       document.getElementById('welcome-name').textContent = `Bonjour, ${userProfile.name}`;
       document.getElementById('home-balance').textContent = formatFCFA(userProfile.balance);
       document.getElementById('home-daily').textContent = formatFCFA(daily);
@@ -1036,8 +1101,23 @@
       document.getElementById('account-balance').textContent = formatFCFA(userProfile.balance);
       document.getElementById('account-daily-gain').textContent = `Gain / 24h : ${formatFCFA(daily)}`;
       document.getElementById('account-ref-gain').textContent = `Bonus équipe : ${formatFCFA(refBonus)}`;
-      document.getElementById('ref-link-text').textContent = `${window.location.href.split('?')[0]}?ref=${userProfile.refCode || ''}`;
+
+      document.getElementById('ref-link-text').textContent = refLink;
       document.getElementById('team-total-bonus').textContent = formatFCFA(refBonus);
+      document.getElementById('team-count').textContent = String(teamList.length);
+      document.getElementById('team-my-code').textContent = userProfile.refCode || '—';
+
+      document.getElementById('team-list').innerHTML = teamList.length
+        ? teamList.map(item => `
+            <div class="team-member-row">
+              <div>
+                <strong>${item.fromName || 'Membre'}</strong>
+                <div class="muted">${item.planName || 'VIP'} • Investi : ${formatFCFA(item.investedAmount)} • ${item.date || ''}</div>
+              </div>
+              <span class="text-valid">+${formatFCFA(item.bonus)}</span>
+            </div>
+          `).join('')
+        : `<p class="muted">Aucun bonus d'équipe pour le moment. Partagez votre lien pour recevoir 5 % sur l'investissement de vos filleuls.</p>`;
 
       const withdrawOpen = isWithdrawWindowOpen();
       const withdrawBtn = document.getElementById('withdraw-submit-btn');
@@ -1089,9 +1169,10 @@
       if (unsubRecharges) unsubRecharges();
       if (unsubWithdraws) unsubWithdraws();
       if (unsubPurchases) unsubPurchases();
+      if (unsubTeam) unsubTeam();
 
       if (!user) {
-        currentUid = null; userProfile = null;
+        currentUid = null; userProfile = null; teamList = [];
         window.showPage('page-login');
         return;
       }
@@ -1124,6 +1205,12 @@
         const raw = snap.val() || {};
         purchasesList = Object.entries(raw).map(([id, v]) => ({ id, ...v }));
         processAuto24hEarnings();
+        renderAll();
+      });
+
+      unsubTeam = onValue(ref(db, `referralCommissions/${currentUid}`), snap => {
+        const raw = snap.val() || {};
+        teamList = Object.entries(raw).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderAll();
       });
     });
