@@ -13,11 +13,6 @@
       --green-2: #16a34a;
       --green-3: #14532d;
       --white: #ffffff;
-      --surface-soft: #f7fee7;
-      --border-soft: #d9f99d;
-      --text-main: #14532d;
-      --text-dark: #0f172a;
-      --text-muted: #4d7c0f;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --radius: 20px;
@@ -27,7 +22,7 @@
 
     body {
       background: linear-gradient(160deg, #fef9c3 0%, #dcfce7 52%, #ffffff 100%);
-      color: var(--text-dark);
+      color: #0f172a;
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -47,10 +42,7 @@
     }
 
     .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
       padding: 18px 16px 12px;
       background: linear-gradient(135deg, #fef08a 0%, #ffffff 55%, #dcfce7 100%);
       border-bottom: 2px solid #bef264;
@@ -60,8 +52,7 @@
       background: linear-gradient(135deg, var(--yellow-2), var(--green-2));
       color: #ffffff; font-weight: 900; font-size: 22px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
-      border: 2px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28); border: 2px solid #ffffff;
     }
     .brand-name {
       font-size: 24px; font-weight: 900; letter-spacing: 0.3px;
@@ -71,31 +62,18 @@
 
     .page { display: none; padding: 14px 16px 22px; animation: pageSlide 0.24s ease-out; position: relative; }
     .page.active { display: block; }
-
-    .page.page-invest-bg {
-      min-height: calc(100vh - 78px);
-      background: linear-gradient(180deg, #ffffff 0%, #fefce8 45%, #dcfce7 100%);
-    }
-
+    .page.page-invest-bg { min-height: calc(100vh - 78px); background: linear-gradient(180deg, #ffffff 0%, #fefce8 45%, #dcfce7 100%); }
     @keyframes pageSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: rgba(255, 255, 255, 0.98);
-      border: 1.5px solid #bef264;
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.09);
-      color: var(--text-dark);
+      background: rgba(255, 255, 255, 0.98); border: 1.5px solid #bef264;
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.09); color: #0f172a;
     }
 
     .fleet-banner {
       background: linear-gradient(135deg, #fef08a 0%, #dcfce7 100%);
-      border: 2px solid #22c55e;
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.14);
+      border: 2px solid #22c55e; border-radius: 20px; padding: 16px; margin-bottom: 14px;
     }
     .fleet-banner h3 { font-size: 16px; color: #14532d; margin-bottom: 5px; font-weight: 900; }
     .fleet-banner p { font-size: 13px; line-height: 1.55; color: #1e293b; }
@@ -111,18 +89,12 @@
 
     .kyc-check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.45; color: #1e293b; margin-bottom: 14px; cursor: pointer; }
     .kyc-check-row input { width: auto; margin: 2px 0 0; accent-color: var(--green-2); }
-
     .kyc-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; background: #dcfce7; color: #15803d; border: 1px solid #4ade80; margin-bottom: 10px; }
     .kyc-thumb { width: 100%; max-height: 210px; object-fit: cover; border-radius: 14px; border: 2px solid #86efac; margin-top: 10px; }
 
     .wallet-hero {
       background: linear-gradient(135deg, #16a34a 0%, #15803d 55%, #ca8a04 100%);
-      border: 2px solid #fef08a;
-      border-radius: 24px;
-      padding: 20px;
-      margin-bottom: 16px;
-      color: #ffffff;
-      box-shadow: 0 14px 30px rgba(21, 128, 61, 0.24);
+      border: 2px solid #fef08a; border-radius: 24px; padding: 20px; margin-bottom: 16px; color: #ffffff;
     }
     .wallet-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #fef9c3; font-weight: 700; }
     .wallet-value { font-size: 34px; font-weight: 900; margin: 6px 0 14px; color: #ffffff; }
@@ -135,7 +107,6 @@
       width: 100%; max-width: 280px; margin: 4px auto 18px; border-radius: 26px; padding: 24px 20px;
       background: linear-gradient(145deg, #22c55e 0%, #15803d 62%, #eab308 100%);
       border: 3px solid #fef08a; text-align: center; color: #ffffff;
-      box-shadow: 0 16px 32px rgba(22, 163, 74, 0.25);
     }
     .sq-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.9px; color: #fef9c3; font-weight: 800; }
     .sq-balance { font-size: 32px; font-weight: 900; color: #ffffff; margin: 10px 0 12px; }
@@ -143,12 +114,9 @@
     .sq-pill { background: rgba(255, 255, 255, 0.22); border-radius: 99px; padding: 6px 12px; font-size: 12px; font-weight: 700; color: #ffffff; }
 
     label { display: block; font-size: 13px; font-weight: 700; color: #15803d; margin-bottom: 6px; }
-
     input, select, textarea {
-      width: 100%; padding: 13px 14px; border-radius: 14px;
-      border: 1.5px solid #bef264;
-      background: #fefce8; color: #0f172a;
-      font-size: 15px; margin-bottom: 14px; outline: none;
+      width: 100%; padding: 13px 14px; border-radius: 14px; border: 1.5px solid #bef264;
+      background: #fefce8; color: #0f172a; font-size: 15px; margin-bottom: 14px; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: #16a34a; background: #ffffff; }
     textarea { min-height: 96px; resize: vertical; font-size: 14px; }
@@ -160,9 +128,9 @@
       transition: transform 0.12s; text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-gold { background: linear-gradient(135deg, #facc15 0%, #22c55e 100%); color: #052e16; box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25); }
-    .btn-emerald { background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); color: #ffffff; box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25); }
-    .btn-wave { background: linear-gradient(135deg, #fef08a 0%, #22c55e 100%); color: #052e16; border: 1.5px solid #ffffff; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28); }
+    .btn-gold { background: linear-gradient(135deg, #facc15 0%, #22c55e 100%); color: #052e16; }
+    .btn-emerald { background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); color: #ffffff; }
+    .btn-wave { background: linear-gradient(135deg, #fef08a 0%, #22c55e 100%); color: #052e16; border: 1.5px solid #ffffff; }
     .btn-whatsapp { background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff; }
     .btn-blue { background: linear-gradient(135deg, #eab308, #16a34a); color: #ffffff; }
     .btn-outline { background: #ffffff; border: 1.5px solid #86efac; color: #14532d; }
@@ -170,79 +138,37 @@
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .vip-card {
-      border: 2px solid #86efac;
-      background: linear-gradient(180deg, #ffffff 0%, #fefce8 60%, #f0fdf4 100%);
-    }
-
+    .vip-card { border: 2px solid #86efac; background: linear-gradient(180deg, #ffffff 0%, #fefce8 60%, #f0fdf4 100%); }
     .vip-car-icon-box {
-      width: 100%;
-      height: 118px;
-      border-radius: 16px;
-      margin: 8px 0 12px;
-      border: 2px solid #facc15;
+      width: 100%; height: 108px; border-radius: 16px; margin: 8px 0 12px; border: 2px solid #facc15;
       background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #14532d;
-      font-weight: 800;
-      font-size: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      color: #14532d; font-weight: 800; font-size: 12px;
     }
-    .vip-car-icon-box svg {
-      width: 78px;
-      height: 46px;
-      stroke: #14532d;
-      fill: #facc15;
-      stroke-width: 2;
-    }
+    .vip-car-icon-box svg { width: 76px; height: 44px; stroke: #14532d; fill: #facc15; stroke-width: 2; }
     .vip-car-icon-box.vip2 svg { fill: #22c55e; }
     .vip-car-icon-box.vip3 svg { fill: #eab308; stroke: #052e16; }
-
-    .vip-desc {
-      font-size: 13px;
-      line-height: 1.5;
-      color: #334155;
-      margin: 6px 0 10px;
-    }
+    .vip-car-icon-box.vip4 svg { fill: #15803d; stroke: #fef08a; }
+    .vip-desc { font-size: 13px; line-height: 1.5; color: #334155; margin: 6px 0 10px; }
     .vip-tag { display: inline-block; font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 99px; background: #fef08a; color: #14532d; border: 1px solid #eab308; margin-bottom: 8px; }
     .vip-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
     .vip-box { background: #f7fee7; border: 1px solid #bef264; border-radius: 12px; padding: 9px 4px; text-align: center; }
     .vip-box small { display: block; font-size: 10px; color: #4d7c0f; font-weight: 700; }
     .vip-box strong { font-size: 13px; color: #14532d; }
 
-    .fee-summary {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      color: #14532d;
-    }
-    .fee-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 5px;
-    }
-    .fee-row:last-child {
-      margin-bottom: 0;
-      padding-top: 6px;
-      border-top: 1px dashed #86efac;
-      font-weight: 900;
-    }
+    .fee-summary { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: #14532d; }
+    .fee-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .fee-row:last-child { margin-bottom: 0; padding-top: 6px; border-top: 1px dashed #86efac; font-weight: 900; }
 
     .ref-link-box { background: #fefce8; border: 1.5px dashed #16a34a; border-radius: 13px; padding: 12px; font-size: 12px; color: #14532d; word-break: break-all; margin: 10px 0 12px; font-weight: 700; }
     .team-member-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
-    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 15px; margin-bottom: 9px; cursor: pointer; font-weight: 700; font-size: 14px; color: #14532d; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.06); }
+    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 15px; margin-bottom: 9px; cursor: pointer; font-weight: 700; font-size: 14px; color: #14532d; }
 
     .method-card.disabled { opacity: 0.6; cursor: not-allowed; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px; text-align: center; font-weight: 800; font-size: 13px; background: #f1f5f9; color: #64748b; }
     .method-card.dark { border: 2px solid #bbf7d0; border-radius: 14px; padding: 14px; text-align: center; font-weight: 800; font-size: 13px; cursor: pointer; background: #ffffff; color: #14532d; }
     .method-card.dark.selected { border-color: #16a34a; background: #fef08a; color: #14532d; }
 
-    .hist-item { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1.5px solid #bbf7d0; border-left: 6px solid #16a34a; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08); }
+    .hist-item { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1.5px solid #bbf7d0; border-left: 6px solid #16a34a; }
     .hist-item.pending { border-left-color: #eab308; }
     .hist-item.rejected { border-left-color: #dc2626; }
     .hist-item.withdraw { border-left-color: #16a34a; }
@@ -250,23 +176,12 @@
     .status-pill { font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
     .status-pill.pending { background: #fef9c3; color: #854d0e; border-color: #facc15; }
     .status-pill.rejected { background: var(--danger-soft); color: #dc2626; border-color: #fca5a5; }
-
     .text-valid { color: #15803d; font-weight: 800; }
     .text-rejected { color: #dc2626; font-weight: 800; }
 
-    .schedule-note {
-      background: #fefce8;
-      border: 1.5px solid #facc15;
-      border-left: 5px solid #16a34a;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: #14532d;
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
+    .schedule-note { background: #fefce8; border: 1.5px solid #facc15; border-left: 5px solid #16a34a; border-radius: 14px; padding: 12px 14px; font-size: 12.5px; color: #14532d; margin-bottom: 14px; line-height: 1.5; }
 
-    .bottom-nav { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 440px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); border: 2px solid #86efac; border-radius: 22px; padding: 8px 6px; display: none; grid-template-columns: repeat(5, 1fr); gap: 4px; box-shadow: 0 10px 26px rgba(21, 128, 61, 0.22); z-index: 60; }
+    .bottom-nav { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 440px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); border: 2px solid #86efac; border-radius: 22px; padding: 8px 6px; display: none; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 60; }
     .bottom-nav.visible { display: grid; }
     .nav-btn { background: transparent; border: none; color: #475569; padding: 7px 2px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; cursor: pointer; }
     .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; }
@@ -281,7 +196,7 @@
     .modal-box { background: #ffffff; border: 2px solid #22c55e; border-radius: 22px; padding: 24px 20px; max-width: 390px; width: 100%; position: relative; color: #0f172a; }
     .modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: none; background: #dcfce7; color: #14532d; font-size: 20px; font-weight: 800; cursor: pointer; }
 
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 200; display: none; box-shadow: 0 8px 20px rgba(21, 128, 61, 0.35); }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 200; display: none; }
     .toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
     .muted { font-size: 13px; color: #475569; }
   </style>
@@ -379,15 +294,15 @@
         </div>
         <div class="grid-2">
           <button class="btn btn-wave" onclick="showPage('page-recharge-1')">⚡ Recharge Wave (24h/24)</button>
-          <button class="btn btn-emerald" onclick="showPage('page-withdraw')">💸 Retrait (10h-23h)</button>
+          <button class="btn btn-emerald" onclick="showPage('page-withdraw')">💸 Retrait (4j • 10h-23h)</button>
         </div>
       </div>
       <div class="card">
         <h3 style="margin-bottom: 10px; color:#14532d;">Location auto & Accès rapides</h3>
-        <p class="muted" style="margin-bottom: 12px;">Louez une voiture de notre flotte : elle travaille pour vous et crédite vos gains automatiquement toutes les 24 heures.</p>
+        <p class="muted" style="margin-bottom: 12px;">Louez une voiture sur 4 jours : gains crédités automatiquement toutes les 24h. Retrait possible après 4 jours (puis remise à zéro).</p>
         <div class="grid-2" style="margin-bottom: 10px;">
           <button class="btn btn-blue" onclick="showPage('page-invest')">Louer / Investir</button>
-          <button class="btn btn-outline" onclick="showPage('page-team')">Mon Équipe (5%)</button>
+          <button class="btn btn-outline" onclick="showPage('page-team')">Équipe (5%)</button>
         </div>
         <div class="grid-2">
           <button class="btn btn-outline" onclick="showPage('page-recharge-history')">Hist. Recharge</button>
@@ -402,11 +317,11 @@
       <div class="card">
         <span class="kyc-badge">💬 Assistance Directe</span>
         <h3 style="margin-bottom: 6px; color:#14532d;">Besoin d'aide ?</h3>
-        <p class="muted" style="margin-bottom: 12px;">Numéro officiel : <strong class="text-valid">+225 07 00 00 00 00</strong> • Recharge 24h/24 • Retrait 10h–23h.</p>
+        <p class="muted" style="margin-bottom: 12px;">Numéro officiel : <strong class="text-valid">+225 07 00 00 00 00</strong> • Recharge 24h/24 • Retrait après 4j (10h–23h).</p>
         <label for="support-topic">Sujet</label>
         <select id="support-topic" onchange="updateSupportTemplate()">
           <option value="Recharge Wave en attente">Recharge Wave en attente</option>
-          <option value="Retrait de fonds (10h-23h)">Retrait de fonds (10h-23h)</option>
+          <option value="Retrait de fonds (4j • 10h-23h)">Retrait de fonds (4j • 10h-23h)</option>
           <option value="Location voiture VIP & Gains 24h">Location voiture VIP & Gains 24h</option>
           <option value="Vérification KYC (Selfie + ID)">Vérification KYC (Selfie + ID)</option>
           <option value="Parrainage / Bonus 5%">Parrainage / Bonus 5%</option>
@@ -418,20 +333,20 @@
       </div>
     </section>
 
-    <!-- RECHARGE WAVE (24h/24) -->
+    <!-- RECHARGE WAVE -->
     <section id="page-recharge-1" class="page">
       <div class="page-head"><button class="back-btn" onclick="showPage('page-home')">←</button><h2 style="color:#14532d;">Recharger via Wave</h2></div>
       <div class="schedule-note">
         <strong>Recharge disponible 24h/24 et 7j/7.</strong> Après paiement Wave, votre demande est enregistrée en attente jusqu'à validation.
       </div>
       <div class="card">
-        <p class="muted" style="margin-bottom: 12px;">Entrez le montant puis appuyez sur <strong>Wave</strong> : enregistré en <strong>attente</strong> jusqu'à validation.</p>
         <label for="recharge-amount">Montant (FCFA)</label>
-        <input id="recharge-amount" type="number" min="1000" placeholder="Ex: 50000" />
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px;">
-          <button class="btn btn-outline" style="padding:8px;" onclick="setRechargeAmount(50000)">50 000</button>
-          <button class="btn btn-outline" style="padding:8px;" onclick="setRechargeAmount(100000)">100 000</button>
-          <button class="btn btn-outline" style="padding:8px;" onclick="setRechargeAmount(200000)">200 000</button>
+        <input id="recharge-amount" type="number" min="1000" placeholder="Ex: 10000" />
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px;">
+          <button class="btn btn-outline" style="padding:8px 4px; font-size:12px;" onclick="setRechargeAmount(10000)">10 000</button>
+          <button class="btn btn-outline" style="padding:8px 4px; font-size:12px;" onclick="setRechargeAmount(25000)">25 000</button>
+          <button class="btn btn-outline" style="padding:8px 4px; font-size:12px;" onclick="setRechargeAmount(50000)">50 000</button>
+          <button class="btn btn-outline" style="padding:8px 4px; font-size:12px;" onclick="setRechargeAmount(100000)">100 000</button>
         </div>
         <button class="btn btn-wave" onclick="startWaveRechargePending()">🌊 Payer avec Wave</button>
         <div class="grid-2" style="margin-top:12px;">
@@ -460,7 +375,7 @@
       <div id="withdraw-history-list"></div>
     </section>
 
-    <!-- INVESTIR / LOCATION AUTO -->
+    <!-- INVESTIR (VIP 1 à VIP 4 sur 4 jours) -->
     <section id="page-invest" class="page page-invest-bg">
       <div class="page-head">
         <button class="back-btn" onclick="showPage('page-home')">←</button>
@@ -468,72 +383,76 @@
       </div>
 
       <div class="fleet-banner">
-        <h3>🚗 Votre voiture louée travaille pour vous</h3>
-        <p>Choisissez un véhicule ci-dessous : votre investissement finance sa location et le montant est <strong>crédité automatiquement sur votre compte chaque 24 heures</strong>.</p>
+        <h3>🚗 Gains automatiques chaque 24h (Cycle 4 jours)</h3>
+        <p>Chaque véhicule travaille sur <strong>4 jours</strong> et crédite votre solde automatiquement toutes les <strong>24 heures</strong>.</p>
       </div>
 
-      <div id="vip-card-1" class="card vip-card">
-        <span class="vip-tag">VIP 1 • Véhicule Urbain</span>
+      <div class="card vip-card">
+        <span class="vip-tag">VIP 1 • 4 jours</span>
         <div class="vip-car-icon-box">
-          <svg viewBox="0 0 64 36" aria-hidden="true">
-            <path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/>
-            <circle cx="19" cy="25" r="4.5" fill="#14532d"/>
-            <circle cx="45" cy="25" r="4.5" fill="#14532d"/>
-          </svg>
-          <span>VIP 1 • Gains Auto / 24h</span>
+          <svg viewBox="0 0 64 36" aria-hidden="true"><path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/><circle cx="19" cy="25" r="4.5" fill="#14532d"/><circle cx="45" cy="25" r="4.5" fill="#14532d"/></svg>
+          <span>VIP 1 • 5 000 F / 24h</span>
         </div>
-        <h3 style="color:#14532d;">Plan Starter VIP 1</h3>
-        <p class="vip-desc">Location véhicule VIP 1 : revenus automatiques crédités toutes les 24h.</p>
+        <h3 style="color:#14532d;">Plan VIP 1</h3>
+        <p class="vip-desc">Investissement 10 000 F sur 4 jours, crédité automatiquement chaque 24h.</p>
+        <div class="vip-metrics">
+          <div class="vip-box"><small>Mise</small><strong>10 000 F</strong></div>
+          <div class="vip-box"><small>Durée</small><strong>4 jours</strong></div>
+          <div class="vip-box"><small>Total</small><strong class="text-valid">20 000 F</strong></div>
+        </div>
+        <button class="btn btn-gold" onclick="buyVip('VIP 1', 10000, 4, 20000)">Investir VIP 1 — 10 000 F</button>
+      </div>
+
+      <div class="card vip-card">
+        <span class="vip-tag">VIP 2 • 4 jours</span>
+        <div class="vip-car-icon-box vip2">
+          <svg viewBox="0 0 64 36" aria-hidden="true"><path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/><circle cx="19" cy="25" r="4.5" fill="#14532d"/><circle cx="45" cy="25" r="4.5" fill="#14532d"/></svg>
+          <span>VIP 2 • 12 500 F / 24h</span>
+        </div>
+        <h3 style="color:#14532d;">Plan VIP 2</h3>
+        <p class="vip-desc">Investissement 25 000 F sur 4 jours, crédité automatiquement chaque 24h.</p>
+        <div class="vip-metrics">
+          <div class="vip-box"><small>Mise</small><strong>25 000 F</strong></div>
+          <div class="vip-box"><small>Durée</small><strong>4 jours</strong></div>
+          <div class="vip-box"><small>Total</small><strong class="text-valid">50 000 F</strong></div>
+        </div>
+        <button class="btn btn-gold" onclick="buyVip('VIP 2', 25000, 4, 50000)">Investir VIP 2 — 25 000 F</button>
+      </div>
+
+      <div class="card vip-card">
+        <span class="vip-tag">VIP 3 • 4 jours</span>
+        <div class="vip-car-icon-box vip3">
+          <svg viewBox="0 0 64 36" aria-hidden="true"><path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/><circle cx="19" cy="25" r="4.5" fill="#14532d"/><circle cx="45" cy="25" r="4.5" fill="#14532d"/></svg>
+          <span>VIP 3 • 25 000 F / 24h</span>
+        </div>
+        <h3 style="color:#14532d;">Plan VIP 3</h3>
+        <p class="vip-desc">Investissement 50 000 F sur 4 jours, crédité automatiquement chaque 24h.</p>
         <div class="vip-metrics">
           <div class="vip-box"><small>Mise</small><strong>50 000 F</strong></div>
-          <div class="vip-box"><small>Durée</small><strong>3 jours</strong></div>
-          <div class="vip-box"><small>Total</small><strong class="text-valid">150 000 F</strong></div>
+          <div class="vip-box"><small>Durée</small><strong>4 jours</strong></div>
+          <div class="vip-box"><small>Total</small><strong class="text-valid">100 000 F</strong></div>
         </div>
-        <button class="btn btn-gold" onclick="buyVip('VIP 1', 50000, 3, 150000)">Louer & Investir 50 000 F</button>
+        <button class="btn btn-gold" onclick="buyVip('VIP 3', 50000, 4, 100000)">Investir VIP 3 — 50 000 F</button>
       </div>
 
-      <div id="vip-card-2" class="card vip-card">
-        <span class="vip-tag">VIP 2 • Véhicule Confort</span>
-        <div class="vip-car-icon-box vip2">
-          <svg viewBox="0 0 64 36" aria-hidden="true">
-            <path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/>
-            <circle cx="19" cy="25" r="4.5" fill="#14532d"/>
-            <circle cx="45" cy="25" r="4.5" fill="#14532d"/>
-          </svg>
-          <span>VIP 2 • Gains Auto / 24h</span>
+      <div class="card vip-card">
+        <span class="vip-tag">VIP 4 • 4 jours</span>
+        <div class="vip-car-icon-box vip4">
+          <svg viewBox="0 0 64 36" aria-hidden="true"><path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/><circle cx="19" cy="25" r="4.5" fill="#14532d"/><circle cx="45" cy="25" r="4.5" fill="#14532d"/></svg>
+          <span>VIP 4 • 50 000 F / 24h</span>
         </div>
-        <h3 style="color:#14532d;">Plan Croissance VIP 2</h3>
-        <p class="vip-desc">Location véhicule VIP 2 : rentabilité accrue versée automatiquement chaque 24h.</p>
+        <h3 style="color:#14532d;">Plan VIP 4</h3>
+        <p class="vip-desc">Investissement 100 000 F sur 4 jours, crédité automatiquement chaque 24h.</p>
         <div class="vip-metrics">
           <div class="vip-box"><small>Mise</small><strong>100 000 F</strong></div>
-          <div class="vip-box"><small>Durée</small><strong>3 jours</strong></div>
-          <div class="vip-box"><small>Total</small><strong class="text-valid">300 000 F</strong></div>
+          <div class="vip-box"><small>Durée</small><strong>4 jours</strong></div>
+          <div class="vip-box"><small>Total</small><strong class="text-valid">200 000 F</strong></div>
         </div>
-        <button class="btn btn-gold" onclick="buyVip('VIP 2', 100000, 3, 300000)">Louer & Investir 100 000 F</button>
-      </div>
-
-      <div id="vip-card-3" class="card vip-card">
-        <span class="vip-tag">VIP 3 • Véhicule Prestige</span>
-        <div class="vip-car-icon-box vip3">
-          <svg viewBox="0 0 64 36" aria-hidden="true">
-            <path d="M10 24h44v-7l-7-9H20l-7 9-3 2v5z"/>
-            <circle cx="19" cy="25" r="4.5" fill="#14532d"/>
-            <circle cx="45" cy="25" r="4.5" fill="#14532d"/>
-          </svg>
-          <span>VIP 3 • Gains Auto / 24h</span>
-        </div>
-        <h3 style="color:#14532d;">Plan Prestige VIP 3</h3>
-        <p class="vip-desc">Location véhicule VIP 3 : rendement maximal crédité automatiquement toutes les 24h.</p>
-        <div class="vip-metrics">
-          <div class="vip-box"><small>Mise</small><strong>200 000 F</strong></div>
-          <div class="vip-box"><small>Durée</small><strong>3 jours</strong></div>
-          <div class="vip-box"><small>Total</small><strong class="text-valid">600 000 F</strong></div>
-        </div>
-        <button class="btn btn-gold" onclick="buyVip('VIP 3', 200000, 3, 600000)">Louer & Investir 200 000 F</button>
+        <button class="btn btn-gold" onclick="buyVip('VIP 4', 100000, 4, 200000)">Investir VIP 4 — 100 000 F</button>
       </div>
     </section>
 
-    <!-- MON ÉQUIPE -->
+    <!-- ÉQUIPE -->
     <section id="page-team" class="page">
       <div class="page-head"><button class="back-btn" onclick="showPage('page-home')">←</button><h2 style="color:#14532d;">Équipe</h2></div>
       <div class="wallet-hero">
@@ -546,7 +465,7 @@
       </div>
       <div class="card">
         <h3 style="color:#14532d;">Lien d'invitation à copier et partager</h3>
-        <p class="muted" style="margin-top:4px;">Quand un filleul investit, vous recevez <strong>5 % directement sur votre solde</strong>.</p>
+        <p class="muted" style="margin-top:4px;">Bonus de <strong>5 %</strong> crédité directement sur votre solde dès qu'un filleul investit.</p>
         <div class="ref-link-box" id="ref-link-text">https://financeorion6-ux.github.io/Orion-finance-/</div>
         <div class="grid-2">
           <button class="btn btn-gold" onclick="copyReferralLink()">📋 Copier le lien</button>
@@ -559,11 +478,11 @@
       </div>
     </section>
 
-    <!-- RETRAIT (10h à 23h, frais 5%) -->
+    <!-- RETRAIT (4 jours minimum + remise à zéro) -->
     <section id="page-withdraw" class="page">
       <div class="page-head"><button class="back-btn" onclick="showPage('page-home')">←</button><h2 style="color:#14532d;">Effectuer un retrait</h2></div>
       <div class="schedule-note">
-        <strong>Horaires de retrait : 10h00 à 23h00</strong> • <strong>Frais de retrait : 5 %</strong> (recharge ouverte 24h/24).
+        <strong>Condition : 4 jours minimum</strong> avant retrait • <strong>Frais : 5 %</strong> • <strong>Après retrait, le compte repasse à 0 F et les gains s'arrêtent</strong> (nouvelle recharge requise pour refaire).
       </div>
       <div class="card">
         <p class="muted" style="margin-bottom:10px;">Solde disponible : <strong class="text-valid" id="withdraw-balance">0 F</strong></p>
@@ -574,8 +493,8 @@
           <div class="fee-row"><span>Montant net à recevoir</span><strong id="withdraw-net-preview">0 F</strong></div>
         </div>
         <div id="withdraw-account-info" class="card" style="padding:12px; background:#f0fdf4; border-color:#86efac; font-size:13px;"></div>
-        <button id="withdraw-submit-btn" class="btn btn-emerald" onclick="handleWithdraw()">Confirmer le retrait</button>
-        <p id="withdraw-hour-status" class="muted" style="margin-top:10px; font-size:12px;"></p>
+        <button id="withdraw-submit-btn" class="btn btn-emerald" onclick="handleWithdraw()">Confirmer le retrait (Remise à 0)</button>
+        <p id="withdraw-status" class="muted" style="margin-top:10px; font-size:12px;"></p>
       </div>
     </section>
 
@@ -585,7 +504,7 @@
       <div id="purchases-list"></div>
     </section>
 
-    <!-- MON COMPTE -->
+    <!-- COMPTE -->
     <section id="page-account" class="page">
       <div class="account-square">
         <div class="sq-title">Mon Argent Disponible</div>
@@ -652,8 +571,8 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeInfoModal()">×</button>
       <h2 class="text-valid" style="margin-bottom:10px;">Compte vérifié — Bienvenue !</h2>
-      <p style="font-size:14px; line-height:1.55; margin-bottom:12px;">Votre profil est actif. Louez une voiture pour recevoir vos gains automatiquement chaque 24h.</p>
-      <p class="muted" style="font-size:12px;">Recharge ouverte 24h/24 • Retrait de 10h à 23h (frais 5 %).</p>
+      <p style="font-size:14px; line-height:1.55; margin-bottom:12px;">Plans VIP 1 à VIP 4 sur 4 jours avec gains automatiques toutes les 24h.</p>
+      <p class="muted" style="font-size:12px;">Retrait possible après 4 jours (10h à 23h, frais 5 %, remise à zéro après retrait).</p>
     </div>
   </div>
 
@@ -681,14 +600,11 @@
     const WAVE_PAYMENT_URL = 'https://pay.wave.com/m/M_ci__Rgfsviuph6w/c/ci/';
     const SUPPORT_WHATSAPP_NUMBER = '2250700000000';
     const MS_24H = 24 * 60 * 60 * 1000;
+    const MS_4D = 4 * MS_24H;
     const WITHDRAW_FEE_RATE = 0.05;
     const REF_BONUS_RATE = 0.05;
 
-    let currentUid = null;
-    let userProfile = null;
-    let selectedLinkMethod = 'Wave';
-    let cameraStream = null;
-    let capturedKycDataUrl = null;
+    let currentUid = null, userProfile = null, selectedLinkMethod = 'Wave', cameraStream = null, capturedKycDataUrl = null;
     let unsubUser = null, unsubRecharges = null, unsubWithdraws = null, unsubPurchases = null, unsubTeam = null;
     let rechargesList = [], withdrawsList = [], purchasesList = [], teamList = [];
     let isCrediting24h = false;
@@ -699,26 +615,28 @@
       if (regRefInput && !regRefInput.value) regRefInput.value = urlRefCode.trim().toUpperCase();
     }
 
-    function phoneToEmail(phone) {
-      const clean = String(phone || '').replace(/[^0-9]/g, '');
-      return `u${clean}@capitalwave.local`;
+    function phoneToEmail(phone) { return `u${String(phone || '').replace(/[^0-9]/g, '')}@capitalwave.local`; }
+    function formatFCFA(n) { return Number(n || 0).toLocaleString('fr-FR') + ' F'; }
+    function isWithdrawWindowOpen() { const h = new Date().getHours(); return h >= 10 && h < 23; }
+
+    function getCycleAnchorMs() {
+      if (userProfile?.cycleStartedAt) return Number(userProfile.cycleStartedAt);
+      const activePurchases = purchasesList.filter(p => !p.stoppedAfterWithdraw);
+      if (activePurchases.length) {
+        return Math.min(...activePurchases.map(p => Number(p.createdAt || Date.now())));
+      }
+      return Number(userProfile?.createdAt || Date.now());
     }
 
-    function formatFCFA(n) { return Number(n || 0).toLocaleString('fr-FR') + ' F'; }
-
-    function isWithdrawWindowOpen() {
-      const hour = new Date().getHours();
-      return hour >= 10 && hour < 23;
+    function hasCompleted4Days() {
+      const elapsed = Date.now() - getCycleAnchorMs();
+      return elapsed >= MS_4D;
     }
 
     function statusClassAndLabel(status) {
       const s = String(status || '').toLowerCase();
-      if (s.includes('rejet') || s.includes('refus') || s.includes('annul')) {
-        return { cls: 'rejected', text: status || 'Rejeté' };
-      }
-      if (s.includes('valid') || s.includes('confirm') || s.includes('approuv') || s.includes('pay')) {
-        return { cls: '', text: status || 'Validé' };
-      }
+      if (s.includes('rejet') || s.includes('refus') || s.includes('annul')) return { cls: 'rejected', text: status || 'Rejeté' };
+      if (s.includes('valid') || s.includes('confirm') || s.includes('approuv') || s.includes('pay')) return { cls: '', text: status || 'Validé' };
       return { cls: 'pending', text: status || 'En attente' };
     }
 
@@ -740,16 +658,13 @@
       const raw = parseInt(document.getElementById('withdraw-amount').value, 10);
       const amount = Number.isFinite(raw) && raw > 0 ? raw : 0;
       const fee = Math.round(amount * WITHDRAW_FEE_RATE);
-      const net = Math.max(0, amount - fee);
       document.getElementById('withdraw-fee-preview').textContent = formatFCFA(fee);
-      document.getElementById('withdraw-net-preview').textContent = formatFCFA(net);
+      document.getElementById('withdraw-net-preview').textContent = formatFCFA(Math.max(0, amount - fee));
     };
 
     async function findSponsorUidByCode(refCode) {
       if (!refCode) return null;
-      const cleanCode = String(refCode).trim().toUpperCase();
-      const q = query(ref(db, 'users'), orderByChild('refCode'), equalTo(cleanCode));
-      const snap = await get(q);
+      const snap = await get(query(ref(db, 'users'), orderByChild('refCode'), equalTo(String(refCode).trim().toUpperCase())));
       if (!snap.exists()) return null;
       const entries = Object.entries(snap.val());
       return entries.length ? entries[0][0] : null;
@@ -759,26 +674,16 @@
       if (!userProfile || !currentUid) return;
       const sponsorCode = (userProfile.referredByCode || '').trim().toUpperCase();
       if (!sponsorCode) return;
-
       const sponsorUid = userProfile.referredByUid || await findSponsorUidByCode(sponsorCode);
       if (!sponsorUid || sponsorUid === currentUid) return;
-
       const bonus = Math.round(Number(price || 0) * REF_BONUS_RATE);
       if (bonus <= 0) return;
 
       await runTransaction(ref(db, `users/${sponsorUid}/balance`), (bal) => Number(bal || 0) + bonus);
       await runTransaction(ref(db, `users/${sponsorUid}/referralBonusTotal`), (tot) => Number(tot || 0) + bonus);
-
       await push(ref(db, `referralCommissions/${sponsorUid}`), {
-        fromUid: currentUid,
-        fromName: userProfile.name || 'Membre',
-        fromPhone: userProfile.phone || '',
-        planName,
-        investedAmount: price,
-        ratePercent: 5,
-        bonus,
-        createdAt: Date.now(),
-        date: new Date().toLocaleString('fr-FR')
+        fromUid: currentUid, fromName: userProfile.name || 'Membre', fromPhone: userProfile.phone || '',
+        planName, investedAmount: price, ratePercent: 5, bonus, createdAt: Date.now(), date: new Date().toLocaleString('fr-FR')
       });
     }
 
@@ -789,7 +694,8 @@
       const updatesList = [];
 
       for (const p of purchasesList) {
-        const days = Number(p.days || 3);
+        if (p.stoppedAfterWithdraw) continue;
+        const days = Number(p.days || 4);
         const creditedDays = Number(p.daysCredited || 0);
         if (creditedDays >= days) continue;
 
@@ -800,27 +706,16 @@
         const cyclesToApply = Math.min(elapsedCycles, days - creditedDays);
         const dailyGain = Number(p.dailyGain || Math.round((p.totalReturn || 0) / days));
         totalToCredit += cyclesToApply * dailyGain;
-        updatesList.push({
-          id: p.id,
-          daysCredited: creditedDays + cyclesToApply,
-          lastCreditAt: lastCreditAt + cyclesToApply * MS_24H
-        });
+        updatesList.push({ id: p.id, daysCredited: creditedDays + cyclesToApply, lastCreditAt: lastCreditAt + cyclesToApply * MS_24H });
       }
 
       if (totalToCredit <= 0) return;
       isCrediting24h = true;
-
       try {
-        const txResult = await runTransaction(ref(db, `users/${currentUid}/balance`), (currentBalance) => {
-          return Number(currentBalance || 0) + totalToCredit;
-        });
-        if (!txResult.committed) return;
-
+        const tx = await runTransaction(ref(db, `users/${currentUid}/balance`), (bal) => Number(bal || 0) + totalToCredit);
+        if (!tx.committed) return;
         for (const u of updatesList) {
-          await update(ref(db, `purchases/${currentUid}/${u.id}`), {
-            daysCredited: u.daysCredited,
-            lastCreditAt: u.lastCreditAt
-          });
+          await update(ref(db, `purchases/${currentUid}/${u.id}`), { daysCredited: u.daysCredited, lastCreditAt: u.lastCreditAt });
         }
         showToast(`+${formatFCFA(totalToCredit)} crédités automatiquement (24h).`);
       } finally {
@@ -829,15 +724,12 @@
     }
 
     window.showPage = function(pageId) {
-      if (currentUid && userProfile && !userProfile.kycVerified && !['page-kyc', 'page-login', 'page-register'].includes(pageId)) {
-        pageId = 'page-kyc';
-      }
+      if (currentUid && userProfile && !userProfile.kycVerified && !['page-kyc', 'page-login', 'page-register'].includes(pageId)) pageId = 'page-kyc';
       if (pageId !== 'page-kyc') stopKycCamera();
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       const el = document.getElementById(pageId);
       if (el) el.classList.add('active');
-      const nav = document.getElementById('bottom-nav');
-      nav.classList.toggle('visible', !['page-login', 'page-register', 'page-kyc'].includes(pageId));
+      document.getElementById('bottom-nav').classList.toggle('visible', !['page-login', 'page-register', 'page-kyc'].includes(pageId));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
       if (pageId === 'page-support') window.updateSupportTemplate();
       if (pageId === 'page-withdraw') window.updateWithdrawPreview();
@@ -855,15 +747,13 @@
       try {
         const cred = await createUserWithEmailAndPassword(auth, phoneToEmail(phone), pass);
         const uid = cred.user.uid;
+        const now = Date.now();
         const myRefCode = 'OF' + phone.replace(/[^0-9]/g, '').slice(-4) + Math.floor(10 + Math.random() * 89);
         const sponsorUid = refCode ? await findSponsorUidByCode(refCode) : null;
-        const profile = {
-          uid, name, phone, refCode: myRefCode,
-          referredByCode: refCode || null,
-          referredByUid: sponsorUid || null,
-          kycVerified: false, balance: 0, referralBonusTotal: 0, linkedAccount: null, createdAt: Date.now()
-        };
-        await set(ref(db, `users/${uid}`), profile);
+        await set(ref(db, `users/${uid}`), {
+          uid, name, phone, refCode: myRefCode, referredByCode: refCode || null, referredByUid: sponsorUid || null,
+          kycVerified: false, balance: 0, referralBonusTotal: 0, linkedAccount: null, createdAt: now, cycleStartedAt: now
+        });
         showToast('Compte créé. Prenez votre selfie avec pièce d\'identité.');
         window.showPage('page-kyc');
       } catch (e) { showToast(e.message || 'Erreur inscription.', true); }
@@ -873,17 +763,11 @@
       const phone = document.getElementById('login-phone').value.trim();
       const pass = document.getElementById('login-pass').value.trim();
       if (!phone || !pass) { showToast('Numéro et mot de passe requis.', true); return; }
-      try {
-        await signInWithEmailAndPassword(auth, phoneToEmail(phone), pass);
-        showToast('Connexion réussie !');
-      } catch (e) { showToast('Identifiants incorrects.', true); }
+      try { await signInWithEmailAndPassword(auth, phoneToEmail(phone), pass); showToast('Connexion réussie !'); }
+      catch (e) { showToast('Identifiants incorrects.', true); }
     };
 
-    window.confirmLogout = async function() {
-      stopKycCamera();
-      await signOut(auth);
-      window.showPage('page-login');
-    };
+    window.confirmLogout = async function() { stopKycCamera(); await signOut(auth); window.showPage('page-login'); };
 
     window.startKycCamera = async function() {
       try {
@@ -917,15 +801,12 @@
       if (!currentUid) return;
       if (!capturedKycDataUrl) { showToast('Selfie avec pièce d\'identité requis.', true); return; }
       if (!document.getElementById('kyc-confirm-checkbox').checked) { showToast('Cochez la certification.', true); return; }
-      await update(ref(db, `users/${currentUid}`), {
-        kycVerified: true, kycSelfieDataUrl: capturedKycDataUrl, kycSubmittedAt: new Date().toLocaleString('fr-FR')
-      });
+      await update(ref(db, `users/${currentUid}`), { kycVerified: true, kycSelfieDataUrl: capturedKycDataUrl, kycSubmittedAt: new Date().toLocaleString('fr-FR') });
       document.getElementById('info-modal').classList.add('show');
       window.showPage('page-home');
     };
 
     window.closeInfoModal = () => document.getElementById('info-modal').classList.remove('show');
-
     window.setRechargeAmount = v => { document.getElementById('recharge-amount').value = v; };
 
     window.startWaveRechargePending = async function() {
@@ -934,25 +815,21 @@
       if (!amount || amount < 1000) { showToast('Montant minimum : 1 000 F.', true); return; }
       const txId = 'WV-' + Date.now().toString().slice(-6);
       await push(ref(db, 'recharges'), {
-        uid: currentUid,
-        userName: userProfile.name,
-        userPhone: userProfile.phone,
-        txId,
-        amount,
-        method: 'Wave',
-        status: 'En attente',
-        credited: false,
-        createdAt: Date.now(),
-        date: new Date().toLocaleString('fr-FR')
+        uid: currentUid, userName: userProfile.name, userPhone: userProfile.phone, txId,
+        amount, method: 'Wave', status: 'En attente', credited: false, createdAt: Date.now(), date: new Date().toLocaleString('fr-FR')
       });
       document.getElementById('recharge-amount').value = '';
       window.open(WAVE_PAYMENT_URL, '_blank', 'noopener,noreferrer');
-      showToast('Recharge enregistrée en attente de validation (24h/24).');
+      showToast('Recharge enregistrée en attente de validation.');
       window.showPage('page-recharge-history');
     };
 
     window.handleWithdraw = async function() {
       if (!currentUid || !userProfile) return;
+      if (!hasCompleted4Days()) {
+        showToast('Retrait impossible avant 4 jours complets.', true);
+        return;
+      }
       if (!isWithdrawWindowOpen()) {
         showToast('Retraits autorisés uniquement de 10h00 à 23h00.', true);
         return;
@@ -961,37 +838,37 @@
       if (!userProfile.linkedAccount) { showToast('Liez d\'abord un compte.', true); return; }
       if (!amount || amount < 1000) { showToast('Montant minimum : 1 000 F.', true); return; }
 
+      const currentBal = Number(userProfile.balance || 0);
+      if (currentBal < amount) { showToast('Solde insuffisant.', true); return; }
+
       const fee = Math.round(amount * WITHDRAW_FEE_RATE);
       const netAmount = Math.max(0, amount - fee);
-
-      const txResult = await runTransaction(ref(db, `users/${currentUid}/balance`), (currentBalance) => {
-        const bal = Number(currentBalance || 0);
-        if (bal < amount) return;
-        return bal - amount;
-      });
-
-      if (!txResult.committed) {
-        showToast('Solde insuffisant.', true);
-        return;
-      }
+      const now = Date.now();
 
       await push(ref(db, 'withdraws'), {
-        uid: currentUid,
-        userName: userProfile.name,
-        userPhone: userProfile.phone,
-        amount,
-        feeRate: 5,
-        fee,
-        netAmount,
-        method: userProfile.linkedAccount.method,
-        number: userProfile.linkedAccount.phone,
-        status: 'En attente',
-        createdAt: Date.now(),
-        date: new Date().toLocaleString('fr-FR')
+        uid: currentUid, userName: userProfile.name, userPhone: userProfile.phone,
+        amount, feeRate: 5, fee, netAmount,
+        method: userProfile.linkedAccount.method, number: userProfile.linkedAccount.phone,
+        status: 'En attente', resetAccount: true, createdAt: now, date: new Date().toLocaleString('fr-FR')
       });
+
+      // Remise à zéro du compte après retrait + arrêt des gains futurs
+      await update(ref(db, `users/${currentUid}`), {
+        balance: 0,
+        cycleStartedAt: now,
+        lastWithdrawAt: now
+      });
+
+      for (const p of purchasesList) {
+        await update(ref(db, `purchases/${currentUid}/${p.id}`), {
+          stoppedAfterWithdraw: true,
+          stoppedAt: now
+        });
+      }
+
       document.getElementById('withdraw-amount').value = '';
       window.updateWithdrawPreview();
-      showToast(`Retrait enregistré (frais 5 % : ${formatFCFA(fee)}, net : ${formatFCFA(netAmount)}).`);
+      showToast('Retrait enregistré. Compte remis à 0 F (recharge requise pour refaire).');
       window.showPage('page-withdraw-history');
     };
 
@@ -1000,31 +877,25 @@
       const now = Date.now();
       const dailyGain = Math.round(totalReturn / days);
 
-      const txResult = await runTransaction(ref(db, `users/${currentUid}/balance`), (currentBalance) => {
-        const bal = Number(currentBalance || 0);
-        if (bal < price) return;
-        return bal - price;
+      const tx = await runTransaction(ref(db, `users/${currentUid}/balance`), (bal) => {
+        const current = Number(bal || 0);
+        if (current < price) return;
+        return current - price;
       });
+      if (!tx.committed) { showToast('Solde insuffisant. Rechargez via Wave.', true); return; }
 
-      if (!txResult.committed) {
-        showToast('Solde insuffisant. Rechargez via Wave.', true);
-        return;
-      }
-
+      await update(ref(db, `users/${currentUid}`), { cycleStartedAt: now });
       await push(ref(db, `purchases/${currentUid}`), {
         planName, price, days, daysCredited: 0, dailyGain, totalReturn,
-        createdAt: now, lastCreditAt: now,
-        date: new Date().toLocaleString('fr-FR')
+        stoppedAfterWithdraw: false, createdAt: now, lastCreditAt: now, date: new Date().toLocaleString('fr-FR')
       });
-
       await creditSponsor5Percent(price, planName);
 
-      showToast(`${planName} loué ! Gains crédités auto toutes les 24h.`);
+      showToast(`${planName} activé sur 4 jours ! Gains auto toutes les 24h.`);
       window.showPage('page-purchases');
     };
 
     window.selectLinkMethod = (el, m) => { document.querySelectorAll('#link-methods .method-card').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); selectedLinkMethod = m; };
-
     window.saveLinkedAccount = async function() {
       if (!currentUid) return;
       const phone = document.getElementById('link-phone').value.trim();
@@ -1038,29 +909,14 @@
       const topic = document.getElementById('support-topic').value;
       document.getElementById('support-message').value = `Bonjour Support Orion Finance, je suis ${userProfile?.name || 'Client'} (${userProfile?.phone || ''}). Sujet : ${topic}.`;
     };
-
-    window.openWhatsAppSupport = () => {
-      const msg = encodeURIComponent(document.getElementById('support-message').value.trim() || 'Bonjour');
-      window.open(`https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
-    };
-
-    window.copyText = (id, msg) => {
-      const el = document.getElementById(id);
-      navigator.clipboard?.writeText((el.value !== undefined && el.tagName === 'TEXTAREA') ? el.value : el.textContent);
-      showToast(msg);
-    };
-
+    window.openWhatsAppSupport = () => window.open(`https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(document.getElementById('support-message').value.trim() || 'Bonjour')}`, '_blank', 'noopener,noreferrer');
+    window.copyText = (id, msg) => { const el = document.getElementById(id); navigator.clipboard?.writeText((el.value !== undefined && el.tagName === 'TEXTAREA') ? el.value : el.textContent); showToast(msg); };
     window.copyReferralLink = () => window.copyText('ref-link-text', 'Lien de parrainage copié !');
-
-    window.shareReferralWhatsApp = () => {
-      const link = document.getElementById('ref-link-text').textContent.trim();
-      const text = encodeURIComponent(`Rejoins Orion Finance et loue ta voiture VIP : ${link}`);
-      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
-    };
+    window.shareReferralWhatsApp = () => window.open(`https://wa.me/?text=${encodeURIComponent('Rejoins Orion Finance : ' + document.getElementById('ref-link-text').textContent.trim())}`, '_blank', 'noopener,noreferrer');
 
     function renderAll() {
       if (!userProfile) return;
-      const daily = purchasesList.filter(p => (p.daysCredited || 0) < (p.days || 3)).reduce((s, p) => s + (p.dailyGain || 0), 0);
+      const daily = purchasesList.filter(p => !p.stoppedAfterWithdraw && (p.daysCredited || 0) < (p.days || 4)).reduce((s, p) => s + (p.dailyGain || 0), 0);
       const refBonus = userProfile.referralBonusTotal || 0;
       const refLink = `${SITE_BASE_URL}?ref=${encodeURIComponent(userProfile.refCode || '')}`;
 
@@ -1079,26 +935,27 @@
       document.getElementById('team-my-code').textContent = userProfile.refCode || '—';
 
       document.getElementById('team-list').innerHTML = teamList.length
-        ? teamList.map(item => `
-            <div class="team-member-row">
-              <div>
-                <strong>${item.fromName || 'Membre'}</strong>
-                <div class="muted">${item.planName || 'VIP'} • Investi : ${formatFCFA(item.investedAmount)} • ${item.date || ''}</div>
-              </div>
-              <span class="text-valid">+${formatFCFA(item.bonus)}</span>
-            </div>
-          `).join('')
-        : `<p class="muted">Aucun bonus d'équipe pour le moment. Partagez votre lien pour recevoir 5 % sur l'investissement de vos filleuls.</p>`;
+        ? teamList.map(item => `<div class="team-member-row"><div><strong>${item.fromName || 'Membre'}</strong><div class="muted">${item.planName || 'VIP'} • Investi : ${formatFCFA(item.investedAmount)} • ${item.date || ''}</div></div><span class="text-valid">+${formatFCFA(item.bonus)}</span></div>`).join('')
+        : `<p class="muted">Aucun bonus d'équipe pour le moment.</p>`;
 
-      const withdrawOpen = isWithdrawWindowOpen();
+      const daysDone = hasCompleted4Days();
+      const hoursOpen = isWithdrawWindowOpen();
+      const remainingMs = Math.max(0, MS_4D - (Date.now() - getCycleAnchorMs()));
+      const remainingHours = Math.ceil(remainingMs / (60 * 60 * 1000));
+
       const withdrawBtn = document.getElementById('withdraw-submit-btn');
-      const withdrawStatus = document.getElementById('withdraw-hour-status');
+      const withdrawStatus = document.getElementById('withdraw-status');
       if (withdrawBtn && withdrawStatus) {
-        withdrawBtn.disabled = !withdrawOpen;
-        withdrawBtn.style.opacity = withdrawOpen ? '1' : '0.6';
-        withdrawStatus.innerHTML = withdrawOpen
-          ? '<span class="text-valid">Fenêtre ouverte (10h - 23h) • Frais 5 %.</span>'
-          : '<span class="text-rejected">Fenêtre fermée : retraits ouverts de 10h00 à 23h00.</span>';
+        const canWithdraw = daysDone && hoursOpen && Number(userProfile.balance || 0) >= 1000;
+        withdrawBtn.disabled = !canWithdraw;
+        withdrawBtn.style.opacity = canWithdraw ? '1' : '0.6';
+        if (!daysDone) {
+          withdrawStatus.innerHTML = `<span class="text-rejected">Retrait bloqué : 4 jours requis (reste ~${remainingHours}h).</span>`;
+        } else if (!hoursOpen) {
+          withdrawStatus.innerHTML = `<span class="text-rejected">Fenêtre fermée : retraits ouverts de 10h00 à 23h00.</span>`;
+        } else {
+          withdrawStatus.innerHTML = `<span class="text-valid">Éligible (4 jours validés). Après retrait, le compte repasse à 0 F.</span>`;
+        }
       }
 
       document.getElementById('withdraw-account-info').innerHTML = userProfile.linkedAccount
@@ -1114,74 +971,46 @@
         : `<p class="text-rejected">KYC non vérifié.</p>`;
 
       document.getElementById('recharge-history-list').innerHTML = rechargesList.length
-        ? rechargesList.map(i => {
-            const st = statusClassAndLabel(i.status);
-            return `<div class="hist-item ${st.cls}"><div><strong>${formatFCFA(i.amount)}</strong> • ${i.method}<div class="muted">${i.txId} | ${i.date}</div></div><span class="status-pill ${st.cls}">${st.text}</span></div>`;
-          }).join('')
+        ? rechargesList.map(i => { const st = statusClassAndLabel(i.status); return `<div class="hist-item ${st.cls}"><div><strong>${formatFCFA(i.amount)}</strong> • ${i.method}<div class="muted">${i.txId} | ${i.date}</div></div><span class="status-pill ${st.cls}">${st.text}</span></div>`; }).join('')
         : `<div class="card"><p class="muted">Aucune recharge.</p></div>`;
 
       document.getElementById('withdraw-history-list').innerHTML = withdrawsList.length
-        ? withdrawsList.map(i => {
-            const st = statusClassAndLabel(i.status);
-            const feeText = i.fee != null ? ` • Frais 5% : ${formatFCFA(i.fee)} • Net : ${formatFCFA(i.netAmount)}` : '';
-            return `<div class="hist-item withdraw ${st.cls}"><div><strong>${formatFCFA(i.amount)}</strong> • ${i.method}<div class="muted">${i.number}${feeText} | ${i.date}</div></div><span class="status-pill ${st.cls}">${st.text}</span></div>`;
-          }).join('')
+        ? withdrawsList.map(i => { const st = statusClassAndLabel(i.status); const feeText = i.fee != null ? ` • Frais 5% : ${formatFCFA(i.fee)} • Net : ${formatFCFA(i.netAmount)}` : ''; return `<div class="hist-item withdraw ${st.cls}"><div><strong>${formatFCFA(i.amount)}</strong> • ${i.method}<div class="muted">${i.number}${feeText} | ${i.date}</div></div><span class="status-pill ${st.cls}">${st.text}</span></div>`; }).join('')
         : `<div class="card"><p class="muted">Aucun retrait.</p></div>`;
 
       document.getElementById('purchases-list').innerHTML = purchasesList.length
-        ? purchasesList.map(p => `<div class="card vip-card"><strong>${p.planName} (${formatFCFA(p.price)})</strong><div class="muted">Gain/24h : ${formatFCFA(p.dailyGain)} • Cycles crédités : ${p.daysCredited || 0}/${p.days || 3} • Total : ${formatFCFA(p.totalReturn)}</div></div>`).join('')
+        ? purchasesList.map(p => `<div class="card vip-card"><strong>${p.planName} (${formatFCFA(p.price)})</strong><div class="muted">Gain/24h : ${formatFCFA(p.dailyGain)} • Cycles : ${p.daysCredited || 0}/${p.days || 4} • ${p.stoppedAfterWithdraw ? '<span class="text-rejected">Arrêté après retrait</span>' : '<span class="text-valid">Actif</span>'}</div></div>`).join('')
         : `<div class="card"><p class="muted">Aucune location active.</p></div>`;
     }
 
     setInterval(() => { processAuto24hEarnings(); renderAll(); }, 60000);
 
     onAuthStateChanged(auth, async (user) => {
-      if (unsubUser) unsubUser();
-      if (unsubRecharges) unsubRecharges();
-      if (unsubWithdraws) unsubWithdraws();
-      if (unsubPurchases) unsubPurchases();
-      if (unsubTeam) unsubTeam();
-
-      if (!user) {
-        currentUid = null; userProfile = null; teamList = [];
-        window.showPage('page-login');
-        return;
-      }
+      if (unsubUser) unsubUser(); if (unsubRecharges) unsubRecharges(); if (unsubWithdraws) unsubWithdraws(); if (unsubPurchases) unsubPurchases(); if (unsubTeam) unsubTeam();
+      if (!user) { currentUid = null; userProfile = null; teamList = []; window.showPage('page-login'); return; }
       currentUid = user.uid;
 
       unsubUser = onValue(ref(db, `users/${currentUid}`), snap => {
         userProfile = snap.val();
         if (!userProfile) return;
-        processAuto24hEarnings();
-        renderAll();
+        processAuto24hEarnings(); renderAll();
         if (!userProfile.kycVerified) window.showPage('page-kyc');
         else if (document.getElementById('page-login').classList.contains('active')) window.showPage('page-home');
       });
-
-      const rechargesQuery = query(ref(db, 'recharges'), orderByChild('uid'), equalTo(currentUid));
-      unsubRecharges = onValue(rechargesQuery, snap => {
-        const raw = snap.val() || {};
-        rechargesList = Object.entries(raw).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      unsubRecharges = onValue(query(ref(db, 'recharges'), orderByChild('uid'), equalTo(currentUid)), snap => {
+        rechargesList = Object.entries(snap.val() || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderAll();
       });
-
-      const withdrawsQuery = query(ref(db, 'withdraws'), orderByChild('uid'), equalTo(currentUid));
-      unsubWithdraws = onValue(withdrawsQuery, snap => {
-        const raw = snap.val() || {};
-        withdrawsList = Object.entries(raw).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      unsubWithdraws = onValue(query(ref(db, 'withdraws'), orderByChild('uid'), equalTo(currentUid)), snap => {
+        withdrawsList = Object.entries(snap.val() || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderAll();
       });
-
       unsubPurchases = onValue(ref(db, `purchases/${currentUid}`), snap => {
-        const raw = snap.val() || {};
-        purchasesList = Object.entries(raw).map(([id, v]) => ({ id, ...v }));
-        processAuto24hEarnings();
-        renderAll();
+        purchasesList = Object.entries(snap.val() || {}).map(([id, v]) => ({ id, ...v }));
+        processAuto24hEarnings(); renderAll();
       });
-
       unsubTeam = onValue(ref(db, `referralCommissions/${currentUid}`), snap => {
-        const raw = snap.val() || {};
-        teamList = Object.entries(raw).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        teamList = Object.entries(snap.val() || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderAll();
       });
     });
