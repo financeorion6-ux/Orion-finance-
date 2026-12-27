@@ -294,12 +294,12 @@
         </div>
         <div class="grid-2">
           <button class="btn btn-wave" onclick="showPage('page-recharge-1')">⚡ Recharge Wave (24h/24)</button>
-          <button class="btn btn-emerald" onclick="showPage('page-withdraw')">💸 Retrait (4j • 10h-23h)</button>
+          <button class="btn btn-emerald" onclick="showPage('page-withdraw')">💸 Retrait (Fin 4j)</button>
         </div>
       </div>
       <div class="card">
         <h3 style="margin-bottom: 10px; color:#14532d;">Location auto & Accès rapides</h3>
-        <p class="muted" style="margin-bottom: 12px;">Louez une voiture sur 4 jours : gains crédités automatiquement toutes les 24h. Retrait possible après 4 jours (puis remise à zéro).</p>
+        <p class="muted" style="margin-bottom: 12px;">Louez une voiture sur 4 jours : gains crédités automatiquement toutes les 24h. Retrait possible une fois les 4 jours et tous les crédits terminés (puis remise à zéro).</p>
         <div class="grid-2" style="margin-bottom: 10px;">
           <button class="btn btn-blue" onclick="showPage('page-invest')">Louer / Investir</button>
           <button class="btn btn-outline" onclick="showPage('page-team')">Équipe (5%)</button>
@@ -318,12 +318,12 @@
         <span class="kyc-badge">💬 Assistance Directe</span>
         <h3 style="margin-bottom: 6px; color:#14532d;">Besoin d'aide ?</h3>
         <p class="muted" style="margin-bottom: 12px;">
-          Numéro officiel : <a href="https://wa.me/2250160463622?s=t" target="_blank" rel="noopener noreferrer" class="text-valid">+225 01 60 46 36 22</a> • Recharge 24h/24 • Retrait après 4j (10h–23h).
+          Numéro officiel : <a href="https://wa.me/2250160463622?s=t" target="_blank" rel="noopener noreferrer" class="text-valid">+225 01 60 46 36 22</a> • Recharge 24h/24 • Retrait après fin des 4j (10h–23h).
         </p>
         <label for="support-topic">Sujet</label>
         <select id="support-topic" onchange="updateSupportTemplate()">
           <option value="Recharge Wave en attente">Recharge Wave en attente</option>
-          <option value="Retrait de fonds (4j • 10h-23h)">Retrait de fonds (4j • 10h-23h)</option>
+          <option value="Retrait de fonds (Fin 4j • 10h-23h)">Retrait de fonds (Fin 4j • 10h-23h)</option>
           <option value="Location voiture VIP & Gains 24h">Location voiture VIP & Gains 24h</option>
           <option value="Vérification KYC (Selfie + ID)">Vérification KYC (Selfie + ID)</option>
           <option value="Parrainage / Bonus 5%">Parrainage / Bonus 5%</option>
@@ -480,11 +480,11 @@
       </div>
     </section>
 
-    <!-- RETRAIT (4 jours minimum + remise à zéro) -->
+    <!-- RETRAIT (Fin des 4 jours + crédits terminés + remise à zéro) -->
     <section id="page-withdraw" class="page">
       <div class="page-head"><button class="back-btn" onclick="showPage('page-home')">←</button><h2 style="color:#14532d;">Effectuer un retrait</h2></div>
       <div class="schedule-note">
-        <strong>Condition : 4 jours minimum</strong> avant retrait • <strong>Frais : 5 %</strong> • <strong>Après retrait, le compte repasse à 0 F et les gains s'arrêtent</strong> (nouvelle recharge requise pour refaire).
+        <strong>Condition :</strong> investissement de <strong>4 jours terminé</strong> et <strong>tous les crédits versés</strong> • <strong>Frais : 5 %</strong> • <strong>Après retrait, le compte repasse à 0 F</strong> (nouvelle recharge requise pour refaire).
       </div>
       <div class="card">
         <p class="muted" style="margin-bottom:10px;">Solde disponible : <strong class="text-valid" id="withdraw-balance">0 F</strong></p>
@@ -574,7 +574,7 @@
       <button class="modal-close" onclick="closeInfoModal()">×</button>
       <h2 class="text-valid" style="margin-bottom:10px;">Compte vérifié — Bienvenue !</h2>
       <p style="font-size:14px; line-height:1.55; margin-bottom:12px;">Plans VIP 1 à VIP 4 sur 4 jours avec gains automatiques toutes les 24h.</p>
-      <p class="muted" style="font-size:12px;">Retrait possible après 4 jours (10h à 23h, frais 5 %, remise à zéro après retrait).</p>
+      <p class="muted" style="font-size:12px;">Retrait possible une fois les 4 jours et tous les crédits terminés (10h à 23h, frais 5 %, remise à zéro après retrait).</p>
     </div>
   </div>
 
@@ -602,7 +602,6 @@
     const WAVE_PAYMENT_URL = 'https://pay.wave.com/m/M_ci__Rgfsviuph6w/c/ci/';
     const SUPPORT_WHATSAPP_URL = 'https://wa.me/2250160463622?s=t';
     const MS_24H = 24 * 60 * 60 * 1000;
-    const MS_4D = 4 * MS_24H;
     const WITHDRAW_FEE_RATE = 0.05;
     const REF_BONUS_RATE = 0.05;
 
@@ -621,17 +620,45 @@
     function formatFCFA(n) { return Number(n || 0).toLocaleString('fr-FR') + ' F'; }
     function isWithdrawWindowOpen() { const h = new Date().getHours(); return h >= 10 && h < 23; }
 
-    function getCycleAnchorMs() {
-      if (userProfile?.cycleStartedAt) return Number(userProfile.cycleStartedAt);
-      const activePurchases = purchasesList.filter(p => !p.stoppedAfterWithdraw);
-      if (activePurchases.length) {
-        return Math.min(...activePurchases.map(p => Number(p.createdAt || Date.now())));
-      }
-      return Number(userProfile?.createdAt || Date.now());
+    function isPurchaseCompleted(p) {
+      if (!p || p.stoppedAfterWithdraw) return false;
+      const days = Number(p.days || 4);
+      const credited = Number(p.daysCredited || 0);
+      const endMs = Number(p.createdAt || 0) + days * MS_24H;
+      return credited >= days && Date.now() >= endMs;
     }
 
-    function hasCompleted4Days() {
-      return (Date.now() - getCycleAnchorMs()) >= MS_4D;
+    function getWithdrawEligibility() {
+      const validPurchases = purchasesList.filter(p => !p.stoppedAfterWithdraw);
+      if (!validPurchases.length) {
+        return { ok: false, reason: 'none', message: "Retrait bloqué : vous devez d'abord investir sur 4 jours." };
+      }
+
+      const completed = validPurchases.some(isPurchaseCompleted);
+      if (completed) {
+        return { ok: true, reason: 'ready', message: 'Cycle de 4 jours terminé et crédits versés : retrait autorisé.' };
+      }
+
+      const earliest = validPurchases.reduce((best, p) => {
+        const days = Number(p.days || 4);
+        const endMs = Number(p.createdAt || Date.now()) + days * MS_24H;
+        return best === null || endMs < best ? endMs : best;
+      }, null);
+
+      const remMs = Math.max(0, (earliest || Date.now()) - Date.now());
+      const remDays = Math.floor(remMs / MS_24H);
+      const remHours = Math.floor((remMs % MS_24H) / (60 * 60 * 1000));
+      const pendingCycles = validPurchases.reduce((sum, p) => {
+        const d = Number(p.days || 4);
+        const c = Number(p.daysCredited || 0);
+        return sum + Math.max(0, d - c);
+      }, 0);
+
+      return {
+        ok: false,
+        reason: 'pending_cycle',
+        message: `Retrait bloqué : fin des 4 jours dans ${remDays}j ${remHours}h (${pendingCycles} crédit(s) 24h restant(s)).`
+      };
     }
 
     function statusClassAndLabel(status) {
@@ -827,7 +854,9 @@
 
     window.handleWithdraw = async function() {
       if (!currentUid || !userProfile) return;
-      if (!hasCompleted4Days()) { showToast('Retrait impossible avant 4 jours complets.', true); return; }
+      await processAuto24hEarnings();
+      const eligibility = getWithdrawEligibility();
+      if (!eligibility.ok) { showToast(eligibility.message, true); return; }
       if (!isWithdrawWindowOpen()) { showToast('Retraits autorisés uniquement de 10h00 à 23h00.', true); return; }
       const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
       if (!userProfile.linkedAccount) { showToast('Liez d\'abord un compte.', true); return; }
@@ -852,7 +881,7 @@
 
       document.getElementById('withdraw-amount').value = '';
       window.updateWithdrawPreview();
-      showToast('Retrait enregistré. Compte remis à 0 F (recharge requise pour refaire).');
+      showToast('Retrait passé. Compte remis à 0 F (recharge requise pour refaire).');
       window.showPage('page-withdraw-history');
     };
 
@@ -926,19 +955,18 @@
         ? teamList.map(item => `<div class="team-member-row"><div><strong>${item.fromName || 'Membre'}</strong><div class="muted">${item.planName || 'VIP'} • Investi : ${formatFCFA(item.investedAmount)} • ${item.date || ''}</div></div><span class="text-valid">+${formatFCFA(item.bonus)}</span></div>`).join('')
         : `<p class="muted">Aucun bonus d'équipe pour le moment.</p>`;
 
-      const daysDone = hasCompleted4Days();
+      const eligibility = getWithdrawEligibility();
       const hoursOpen = isWithdrawWindowOpen();
-      const remainingHours = Math.ceil(Math.max(0, MS_4D - (Date.now() - getCycleAnchorMs())) / (60 * 60 * 1000));
 
       const withdrawBtn = document.getElementById('withdraw-submit-btn');
       const withdrawStatus = document.getElementById('withdraw-status');
       if (withdrawBtn && withdrawStatus) {
-        const canWithdraw = daysDone && hoursOpen && Number(userProfile.balance || 0) >= 1000;
+        const canWithdraw = eligibility.ok && hoursOpen && Number(userProfile.balance || 0) >= 1000;
         withdrawBtn.disabled = !canWithdraw;
         withdrawBtn.style.opacity = canWithdraw ? '1' : '0.6';
-        if (!daysDone) withdrawStatus.innerHTML = `<span class="text-rejected">Retrait bloqué : 4 jours requis (reste ~${remainingHours}h).</span>`;
+        if (!eligibility.ok) withdrawStatus.innerHTML = `<span class="text-rejected">${eligibility.message}</span>`;
         else if (!hoursOpen) withdrawStatus.innerHTML = `<span class="text-rejected">Fenêtre fermée : retraits ouverts de 10h00 à 23h00.</span>`;
-        else withdrawStatus.innerHTML = `<span class="text-valid">Éligible (4 jours validés). Après retrait, le compte repasse à 0 F.</span>`;
+        else withdrawStatus.innerHTML = `<span class="text-valid">${eligibility.message} Après retrait, le compte repasse à 0 F.</span>`;
       }
 
       document.getElementById('withdraw-account-info').innerHTML = userProfile.linkedAccount
@@ -962,7 +990,13 @@
         : `<div class="card"><p class="muted">Aucun retrait.</p></div>`;
 
       document.getElementById('purchases-list').innerHTML = purchasesList.length
-        ? purchasesList.map(p => `<div class="card vip-card"><strong>${p.planName} (${formatFCFA(p.price)})</strong><div class="muted">Gain/24h : ${formatFCFA(p.dailyGain)} • Cycles : ${p.daysCredited || 0}/${p.days || 4} • ${p.stoppedAfterWithdraw ? '<span class="text-rejected">Arrêté après retrait</span>' : '<span class="text-valid">Actif</span>'}</div></div>`).join('')
+        ? purchasesList.map(p => {
+            const done = isPurchaseCompleted(p);
+            const stateLabel = p.stoppedAfterWithdraw
+              ? '<span class="text-rejected">Arrêté après retrait</span>'
+              : (done ? '<span class="text-valid">Terminé (Retrait OK)</span>' : '<span class="text-valid">En cours</span>');
+            return `<div class="card vip-card"><strong>${p.planName} (${formatFCFA(p.price)})</strong><div class="muted">Gain/24h : ${formatFCFA(p.dailyGain)} • Cycles : ${p.daysCredited || 0}/${p.days || 4} • ${stateLabel}</div></div>`;
+          }).join('')
         : `<div class="card"><p class="muted">Aucune location active.</p></div>`;
     }
 
