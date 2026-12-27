@@ -317,7 +317,9 @@
       <div class="card">
         <span class="kyc-badge">💬 Assistance Directe</span>
         <h3 style="margin-bottom: 6px; color:#14532d;">Besoin d'aide ?</h3>
-        <p class="muted" style="margin-bottom: 12px;">Numéro officiel : <strong class="text-valid">+225 07 00 00 00 00</strong> • Recharge 24h/24 • Retrait après 4j (10h–23h).</p>
+        <p class="muted" style="margin-bottom: 12px;">
+          Numéro officiel : <a href="https://wa.me/2250160463622?s=t" target="_blank" rel="noopener noreferrer" class="text-valid">+225 01 60 46 36 22</a> • Recharge 24h/24 • Retrait après 4j (10h–23h).
+        </p>
         <label for="support-topic">Sujet</label>
         <select id="support-topic" onchange="updateSupportTemplate()">
           <option value="Recharge Wave en attente">Recharge Wave en attente</option>
@@ -598,7 +600,7 @@
 
     const SITE_BASE_URL = 'https://financeorion6-ux.github.io/Orion-finance-/';
     const WAVE_PAYMENT_URL = 'https://pay.wave.com/m/M_ci__Rgfsviuph6w/c/ci/';
-    const SUPPORT_WHATSAPP_NUMBER = '2250700000000';
+    const SUPPORT_WHATSAPP_URL = 'https://wa.me/2250160463622?s=t';
     const MS_24H = 24 * 60 * 60 * 1000;
     const MS_4D = 4 * MS_24H;
     const WITHDRAW_FEE_RATE = 0.05;
@@ -629,8 +631,7 @@
     }
 
     function hasCompleted4Days() {
-      const elapsed = Date.now() - getCycleAnchorMs();
-      return elapsed >= MS_4D;
+      return (Date.now() - getCycleAnchorMs()) >= MS_4D;
     }
 
     function statusClassAndLabel(status) {
@@ -826,20 +827,12 @@
 
     window.handleWithdraw = async function() {
       if (!currentUid || !userProfile) return;
-      if (!hasCompleted4Days()) {
-        showToast('Retrait impossible avant 4 jours complets.', true);
-        return;
-      }
-      if (!isWithdrawWindowOpen()) {
-        showToast('Retraits autorisés uniquement de 10h00 à 23h00.', true);
-        return;
-      }
+      if (!hasCompleted4Days()) { showToast('Retrait impossible avant 4 jours complets.', true); return; }
+      if (!isWithdrawWindowOpen()) { showToast('Retraits autorisés uniquement de 10h00 à 23h00.', true); return; }
       const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
       if (!userProfile.linkedAccount) { showToast('Liez d\'abord un compte.', true); return; }
       if (!amount || amount < 1000) { showToast('Montant minimum : 1 000 F.', true); return; }
-
-      const currentBal = Number(userProfile.balance || 0);
-      if (currentBal < amount) { showToast('Solde insuffisant.', true); return; }
+      if (Number(userProfile.balance || 0) < amount) { showToast('Solde insuffisant.', true); return; }
 
       const fee = Math.round(amount * WITHDRAW_FEE_RATE);
       const netAmount = Math.max(0, amount - fee);
@@ -852,18 +845,9 @@
         status: 'En attente', resetAccount: true, createdAt: now, date: new Date().toLocaleString('fr-FR')
       });
 
-      // Remise à zéro du compte après retrait + arrêt des gains futurs
-      await update(ref(db, `users/${currentUid}`), {
-        balance: 0,
-        cycleStartedAt: now,
-        lastWithdrawAt: now
-      });
-
+      await update(ref(db, `users/${currentUid}`), { balance: 0, cycleStartedAt: now, lastWithdrawAt: now });
       for (const p of purchasesList) {
-        await update(ref(db, `purchases/${currentUid}/${p.id}`), {
-          stoppedAfterWithdraw: true,
-          stoppedAt: now
-        });
+        await update(ref(db, `purchases/${currentUid}/${p.id}`), { stoppedAfterWithdraw: true, stoppedAt: now });
       }
 
       document.getElementById('withdraw-amount').value = '';
@@ -909,7 +893,11 @@
       const topic = document.getElementById('support-topic').value;
       document.getElementById('support-message').value = `Bonjour Support Orion Finance, je suis ${userProfile?.name || 'Client'} (${userProfile?.phone || ''}). Sujet : ${topic}.`;
     };
-    window.openWhatsAppSupport = () => window.open(`https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(document.getElementById('support-message').value.trim() || 'Bonjour')}`, '_blank', 'noopener,noreferrer');
+    window.openWhatsAppSupport = () => {
+      const msg = encodeURIComponent(document.getElementById('support-message').value.trim() || 'Bonjour');
+      const sep = SUPPORT_WHATSAPP_URL.includes('?') ? '&' : '?';
+      window.open(`${SUPPORT_WHATSAPP_URL}${sep}text=${msg}`, '_blank', 'noopener,noreferrer');
+    };
     window.copyText = (id, msg) => { const el = document.getElementById(id); navigator.clipboard?.writeText((el.value !== undefined && el.tagName === 'TEXTAREA') ? el.value : el.textContent); showToast(msg); };
     window.copyReferralLink = () => window.copyText('ref-link-text', 'Lien de parrainage copié !');
     window.shareReferralWhatsApp = () => window.open(`https://wa.me/?text=${encodeURIComponent('Rejoins Orion Finance : ' + document.getElementById('ref-link-text').textContent.trim())}`, '_blank', 'noopener,noreferrer');
@@ -940,8 +928,7 @@
 
       const daysDone = hasCompleted4Days();
       const hoursOpen = isWithdrawWindowOpen();
-      const remainingMs = Math.max(0, MS_4D - (Date.now() - getCycleAnchorMs()));
-      const remainingHours = Math.ceil(remainingMs / (60 * 60 * 1000));
+      const remainingHours = Math.ceil(Math.max(0, MS_4D - (Date.now() - getCycleAnchorMs())) / (60 * 60 * 1000));
 
       const withdrawBtn = document.getElementById('withdraw-submit-btn');
       const withdrawStatus = document.getElementById('withdraw-status');
@@ -949,13 +936,9 @@
         const canWithdraw = daysDone && hoursOpen && Number(userProfile.balance || 0) >= 1000;
         withdrawBtn.disabled = !canWithdraw;
         withdrawBtn.style.opacity = canWithdraw ? '1' : '0.6';
-        if (!daysDone) {
-          withdrawStatus.innerHTML = `<span class="text-rejected">Retrait bloqué : 4 jours requis (reste ~${remainingHours}h).</span>`;
-        } else if (!hoursOpen) {
-          withdrawStatus.innerHTML = `<span class="text-rejected">Fenêtre fermée : retraits ouverts de 10h00 à 23h00.</span>`;
-        } else {
-          withdrawStatus.innerHTML = `<span class="text-valid">Éligible (4 jours validés). Après retrait, le compte repasse à 0 F.</span>`;
-        }
+        if (!daysDone) withdrawStatus.innerHTML = `<span class="text-rejected">Retrait bloqué : 4 jours requis (reste ~${remainingHours}h).</span>`;
+        else if (!hoursOpen) withdrawStatus.innerHTML = `<span class="text-rejected">Fenêtre fermée : retraits ouverts de 10h00 à 23h00.</span>`;
+        else withdrawStatus.innerHTML = `<span class="text-valid">Éligible (4 jours validés). Après retrait, le compte repasse à 0 F.</span>`;
       }
 
       document.getElementById('withdraw-account-info').innerHTML = userProfile.linkedAccount
