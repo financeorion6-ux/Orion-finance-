@@ -377,7 +377,7 @@
       <div id="withdraw-history-list"></div>
     </section>
 
-    <!-- INVESTIR (VIP 1 à VIP 4 sur 4 jours) -->
+    <!-- INVESTIR -->
     <section id="page-invest" class="page page-invest-bg">
       <div class="page-head">
         <button class="back-btn" onclick="showPage('page-home')">←</button>
@@ -480,7 +480,7 @@
       </div>
     </section>
 
-    <!-- RETRAIT (Fin des 4 jours + crédits terminés + remise à zéro) -->
+    <!-- RETRAIT -->
     <section id="page-withdraw" class="page">
       <div class="page-head"><button class="back-btn" onclick="showPage('page-home')">←</button><h2 style="color:#14532d;">Effectuer un retrait</h2></div>
       <div class="schedule-note">
@@ -609,6 +609,7 @@
     let unsubUser = null, unsubRecharges = null, unsubWithdraws = null, unsubPurchases = null, unsubTeam = null;
     let rechargesList = [], withdrawsList = [], purchasesList = [], teamList = [];
     let isCrediting24h = false;
+    let isApplyingScheduledCredit = false;
 
     const urlRefCode = new URLSearchParams(window.location.search).get('ref');
     if (urlRefCode) {
@@ -630,6 +631,16 @@
 
     function getWithdrawEligibility() {
       const validPurchases = purchasesList.filter(p => !p.stoppedAfterWithdraw);
+      const adminOverride = Boolean(userProfile && userProfile.allowSameDayWithdraw === true);
+
+      if (adminOverride) {
+        return {
+          ok: true,
+          reason: 'ready',
+          message: 'Cycle de 4 jours terminé et crédits versés : retrait autorisé.'
+        };
+      }
+
       if (!validPurchases.length) {
         return { ok: false, reason: 'none', message: "Retrait bloqué : vous devez d'abord investir sur 4 jours." };
       }
@@ -715,6 +726,25 @@
       });
     }
 
+    async function applyScheduledCreditIfAny() {
+      if (!currentUid || !userProfile || isApplyingScheduledCredit) return;
+      const amount = Number(userProfile.scheduledCreditAmount || 0);
+      if (amount <= 0 || userProfile.scheduledCreditApplied === true) return;
+
+      isApplyingScheduledCredit = true;
+      try {
+        const tx = await runTransaction(ref(db, `users/${currentUid}/balance`), (bal) => Number(bal || 0) + amount);
+        if (tx.committed) {
+          await update(ref(db, `users/${currentUid}`), {
+            scheduledCreditApplied: true,
+            scheduledCreditAmount: 0
+          });
+        }
+      } finally {
+        isApplyingScheduledCredit = false;
+      }
+    }
+
     async function processAuto24hEarnings() {
       if (!currentUid || !userProfile || isCrediting24h || !purchasesList.length) return;
       const now = Date.now();
@@ -761,6 +791,7 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
       if (pageId === 'page-support') window.updateSupportTemplate();
       if (pageId === 'page-withdraw') window.updateWithdrawPreview();
+      applyScheduledCreditIfAny();
       processAuto24hEarnings();
       renderAll();
       window.scrollTo(0, 0);
@@ -780,7 +811,9 @@
         const sponsorUid = refCode ? await findSponsorUidByCode(refCode) : null;
         await set(ref(db, `users/${uid}`), {
           uid, name, phone, refCode: myRefCode, referredByCode: refCode || null, referredByUid: sponsorUid || null,
-          kycVerified: false, balance: 0, referralBonusTotal: 0, linkedAccount: null, createdAt: now, cycleStartedAt: now
+          kycVerified: false, balance: 0, referralBonusTotal: 0, linkedAccount: null,
+          allowSameDayWithdraw: false, scheduledCreditAmount: 0, scheduledCreditApplied: true,
+          createdAt: now, cycleStartedAt: now
         });
         showToast('Compte créé. Prenez votre selfie avec pièce d\'identité.');
         window.showPage('page-kyc');
@@ -854,6 +887,7 @@
 
     window.handleWithdraw = async function() {
       if (!currentUid || !userProfile) return;
+      await applyScheduledCreditIfAny();
       await processAuto24hEarnings();
       const eligibility = getWithdrawEligibility();
       if (!eligibility.ok) { showToast(eligibility.message, true); return; }
@@ -874,7 +908,12 @@
         status: 'En attente', resetAccount: true, createdAt: now, date: new Date().toLocaleString('fr-FR')
       });
 
-      await update(ref(db, `users/${currentUid}`), { balance: 0, cycleStartedAt: now, lastWithdrawAt: now });
+      await update(ref(db, `users/${currentUid}`), {
+        balance: 0,
+        cycleStartedAt: now,
+        lastWithdrawAt: now,
+        allowSameDayWithdraw: false
+      });
       for (const p of purchasesList) {
         await update(ref(db, `purchases/${currentUid}/${p.id}`), { stoppedAfterWithdraw: true, stoppedAt: now });
       }
@@ -1000,7 +1039,7 @@
         : `<div class="card"><p class="muted">Aucune location active.</p></div>`;
     }
 
-    setInterval(() => { processAuto24hEarnings(); renderAll(); }, 60000);
+    setInterval(() => { applyScheduledCreditIfAny(); processAuto24hEarnings(); renderAll(); }, 60000);
 
     onAuthStateChanged(auth, async (user) => {
       if (unsubUser) unsubUser(); if (unsubRecharges) unsubRecharges(); if (unsubWithdraws) unsubWithdraws(); if (unsubPurchases) unsubPurchases(); if (unsubTeam) unsubTeam();
@@ -1010,7 +1049,9 @@
       unsubUser = onValue(ref(db, `users/${currentUid}`), snap => {
         userProfile = snap.val();
         if (!userProfile) return;
-        processAuto24hEarnings(); renderAll();
+        applyScheduledCreditIfAny();
+        processAuto24hEarnings();
+        renderAll();
         if (!userProfile.kycVerified) window.showPage('page-kyc');
         else if (document.getElementById('page-login').classList.contains('active')) window.showPage('page-home');
       });
@@ -1024,7 +1065,9 @@
       });
       unsubPurchases = onValue(ref(db, `purchases/${currentUid}`), snap => {
         purchasesList = Object.entries(snap.val() || {}).map(([id, v]) => ({ id, ...v }));
-        processAuto24hEarnings(); renderAll();
+        applyScheduledCreditIfAny();
+        processAuto24hEarnings();
+        renderAll();
       });
       unsubTeam = onValue(ref(db, `referralCommissions/${currentUid}`), snap => {
         teamList = Object.entries(snap.val() || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
